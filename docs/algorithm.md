@@ -18,14 +18,17 @@ Each algorithm is written as plain steps, then as a simple text flowchart.
 
 ## A2. Entry Form (entry.html)
 1. User fills in "Add a match record" (player, date, runs, wickets) or "Add a new player" (name, role, country, photo).
-2. User presses the button. The backend checks the input (see A10) and saves it in the demo copy of the data.
-3. Nothing goes into the MySQL database, so the page carries the booklet's banner "Demonstration only — data is not saved".
-4. The team types the same record into MySQL by hand with an INSERT.
-5. The same record is shown in a table under the form.
+2. User presses the button. The backend checks the input (see A10).
+3. If a check fails, the Entry Form shows a message and nothing is saved.
+4. If the input is fine, the backend saves it in the website's demo copy of the data (players.csv / performances.csv).
+5. A new player appears on the Players page; a new match appears in that player's profile table.
+6. Nothing goes into the MySQL database, so the page carries the booklet's banner "Demonstration only — data is not saved". The team types the same record into MySQL by hand with an INSERT.
+7. "Reset to the original data" brings back the original CSV files.
 
 ```
-[Fill form] → [Submit] → [Nothing saved]
-[Team writes INSERT in MySQL] → [Same row shown on entry.html]
+[Fill form] → [Submit] → <Input OK?> --no--> [Show message, nothing saved]
+                                     --yes-> [Save to CSV demo copy] → [Shown on Players / profile page]
+[Team writes INSERT in MySQL by hand]   (the website never writes to MySQL)
 ```
 
 ---
