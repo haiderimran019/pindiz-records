@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Pindiz Records</title>
+    <!-- FONT from Google Fonts: Bricolage Grotesque. Without internet the page uses Arial -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+    <!-- EXTERNAL CSS: one stylesheet for all 4 pages -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- HEADER: the same on every page -->
+    <header>
+        <a class="brand" href="index.html"><img src="images/logo.png" alt="Pindiz team logo">Pindiz Records</a>
+        <nav>
+            <a href="index.html" class="current">Home</a>
+            <a href="players.html">Players</a>
+            <a href="entry.html">Entry Form</a>
+            <a href="findings.html">Findings</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ROW 1: the big dark welcome card + the season summary -->
+        <div class="row-2">
+            <div class="hero">
+                <span class="pill">PSL 2026</span>
+                <img class="logo" src="images/logo.png" alt="Pindiz team logo">
+                <h1>Pindiz<br>Player Records</h1>
+                <p>Every Pindiz player's recent PSL matches, runs and wickets in one place, for coaches, analysts and fans.</p>
+                <a class="round-button" href="players.html" title="See the players">&#8599;</a>
+            </div>
+
+            <div class="card">
+                <h3>Season summary</h3>
+                <p class="big">10 <span class="unit">played</span></p>
+                <p class="label">Rawalpindi, Pakistan</p>
+                <br>
+                <p>1 <span class="unit">won</span> &nbsp; 9 <span class="unit">lost</span></p>
+                <p class="label">Win rate 10%</p>
+                <!-- INLINE CSS: the orange line is 10% wide, the same as the win rate -->
+                <div class="progress"><div style="width: 10%"></div></div>
+            </div>
+        </div>
+
+        <!-- ROW 2: top run scorer, top wicket taker, squad by role -->
+        <div class="row-3">
+            <div class="card star">
+                <h3><span class="icon">&#127951;</span>Top run scorer</h3>
+                <img src="images/107.jpg" alt="Photo of Kamran Ghulam">
+                <p class="big">271 <span class="unit">runs</span></p>
+                <p class="label">Kamran Ghulam, in his last 10 matches</p>
+            </div>
+
+            <div class="card star">
+                <h3><span class="icon">&#127919;</span>Top wicket taker</h3>
+                <img src="images/103.jpg" alt="Photo of Mohammad Amir">
+                <p class="big">12 <span class="unit">wickets</span></p>
+                <p class="label">Mohammad Amir (Rishad Hossain also has 12)</p>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">&#128101;</span>Squad by role</h3>
+                <div class="role-line"><span>Batters</span><b>5</b></div>
+                <div class="role-line"><span>Bowlers</span><b>6</b></div>
+                <div class="role-line"><span>All-rounders</span><b>6</b></div>
+                <div class="role-line"><span>Wicketkeepers</span><b>2</b></div>
+                <p class="label">19 players in total</p>
+            </div>
+        </div>
+
+        <!-- ROW 3: the 10 results of the season, in order -->
+        <div class="card">
+            <h3>PSL 2026 results, match by match</h3>
+            <span class="result">L</span>
+            <span class="result">L</span>
+            <span class="result">L</span>
+            <span class="result">L</span>
+            <span class="result">L</span>
+            <span class="result">L</span>
+            <span class="result">L</span>
+            <span class="result">L</span>
+            <span class="result win">W</span>
+            <span class="result">L</span>
+            <p class="label">Eight losses in a row, then the first win against Islamabad United on 23 April 2026.</p>
+        </div>
+
+        <!-- ROW 4: results table + list of pages -->
+        <div class="row-2">
+            <div class="card">
+                <h3>Results against each team</h3>
+                <table>
+                    <tr><th>Opponent</th><th>Played</th><th>Won</th><th>Lost</th></tr>
+                    <tr><td>Hyderabad Kingsmen</td><td>2</td><td>0</td><td>2</td></tr>
+                    <tr><td>Islamabad United</td><td>2</td><td>1</td><td>1</td></tr>
+                    <tr><td>Karachi Kings</td><td>1</td><td>0</td><td>1</td></tr>
+                    <tr><td>Lahore Qalandars</td><td>1</td><td>0</td><td>1</td></tr>
+                    <tr><td>Multan Sultans</td><td>2</td><td>0</td><td>2</td></tr>
+                    <tr><td>Peshawar Zalmi</td><td>1</td><td>0</td><td>1</td></tr>
+                    <tr><td>Quetta Gladiators</td><td>1</td><td>0</td><td>1</td></tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3>On this website</h3>
+                <ul>
+                    <li><a href="players.html">Players</a>: a photo card for every player and their totals.</li>
+                    <li><a href="entry.html">Entry Form</a>: the details we record for a new match.</li>
+                    <li><a href="findings.html">Findings</a>: what our Microsoft Access queries found.</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER: the same on every page -->
+    <footer>
+        <p>Data source: ESPNcricinfo Statsguru. Photos and logo: thepindiz.com</p>
+        <a href="https://github.com/haiderimran019/pindiz-records">Our code on GitHub</a>
+    </footer>
+</body>
+</html>

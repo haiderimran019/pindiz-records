@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entry Form | Pindiz Records</title>
+    <!-- FONT from Google Fonts: Bricolage Grotesque. Without internet the page uses Arial -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+    <!-- EXTERNAL CSS: one stylesheet for all 4 pages -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- HEADER: the same on every page -->
+    <header>
+        <a class="brand" href="index.html"><img src="images/logo.png" alt="Pindiz team logo">Pindiz Records</a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="players.html">Players</a>
+            <a href="entry.html" class="current">Entry Form</a>
+            <a href="findings.html">Findings</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Entry Form</h2>
+
+        <!-- INLINE CSS: a one-off red warning, styled only on this line -->
+        <p style="color: #cc0000; font-weight: bold; border: 2px solid #cc0000; border-radius: 8px; padding: 10px; text-align: center;">
+            Demonstration only - data is not saved
+        </p>
+        <p class="label">
+            These forms show which details we record. The real records are typed into our
+            Microsoft Access forms (frmPlayers and frmPerformances) by hand.
+        </p>
+
+        <div class="row-half">
+            <!-- FORM 1: the same fields as the Performances table in Access -->
+            <div class="card">
+                <h3><span class="icon">&#127951;</span>Add a match record</h3>
+                <form action="#">
+                    <label for="player">Player</label>
+                    <select id="player" name="player">
+                        <option>Mohammad Rizwan</option>
+                        <option>Naseem Shah</option>
+                        <option>Mohammad Amir</option>
+                        <option>Daryl Mitchell</option>
+                        <option>Sam Billings</option>
+                        <option>Yasir Khan</option>
+                        <option>Kamran Ghulam</option>
+                        <option>Rishad Hossain</option>
+                        <option>Asif Afridi</option>
+                        <option>Dian Forrester</option>
+                        <option>Abdullah Fazal</option>
+                        <option>Usman Khawaja</option>
+                        <option>Amad Butt</option>
+                        <option>Cole McConchie</option>
+                        <option>Mohammad Amir Khan</option>
+                        <option>Shahzaib Khan</option>
+                        <option>Saad Masood</option>
+                        <option>Razaullah Khan</option>
+                        <option>Jalat Khan</option>
+                    </select>
+
+                    <label for="match_date">Match date</label>
+                    <input type="date" id="match_date" name="match_date" required>
+
+                    <label for="runs">Runs (leave empty if the player did not bat)</label>
+                    <input type="number" id="runs" name="runs" min="0">
+
+                    <label for="wickets">Wickets (0 to 10, empty if the player did not bowl)</label>
+                    <input type="number" id="wickets" name="wickets" min="0" max="10">
+
+                    <button type="submit">Add record</button>
+                </form>
+            </div>
+
+            <!-- FORM 2: the same fields as the Players table in Access -->
+            <div class="card">
+                <h3><span class="icon">&#128100;</span>Add a new player</h3>
+                <form action="#">
+                    <label for="name">Full name</label>
+                    <input type="text" id="name" name="name" required>
+
+                    <label for="role">Role</label>
+                    <select id="role" name="role">
+                        <option>Batter</option>
+                        <option>Bowler</option>
+                        <option>All-rounder</option>
+                        <option>Wicketkeeper</option>
+                    </select>
+
+                    <label for="country">Country</label>
+                    <input type="text" id="country" name="country" value="Pakistan">
+
+                    <button type="submit">Add player</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER: the same on every page -->
+    <footer>
+        <p>Data source: ESPNcricinfo Statsguru. Photos and logo: thepindiz.com</p>
+        <a href="https://github.com/haiderimran019/pindiz-records">Our code on GitHub</a>
+    </footer>
+</body>
+</html>

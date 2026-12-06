@@ -1,0 +1,498 @@
+/* style.css - EXTERNAL CSS, shared by all 4 pages.
+   Change something here and every page changes.
+
+   FONT:
+     Bricolage Grotesque for everything: extra bold (800) for titles
+     and big numbers, normal (400) for text.
+
+   COLOURS:
+     #e9e9e9  light grey   page background
+     #ffffff  white        cards
+     #111111  black        text, hero card, active menu link
+     #ff4400  orange       team colour: badges, results, highlights
+     #9a9a9a  grey         small labels and units
+*/
+
+/* ---------- 1. Whole page ---------- */
+body {
+    margin: 0;
+    font-family: "Bricolage Grotesque", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #111111;
+    background-color: #e9e9e9;
+}
+
+h1, h2, h3, p {
+    margin-top: 0;
+}
+
+/* titles and big numbers: extra bold, like a poster */
+h1, h2, .big {
+    font-weight: 800;
+    letter-spacing: -1px;                /* letters slightly closer together */
+}
+
+h2 {
+    font-size: 24px;
+    margin: 36px 0 16px 0;
+}
+
+h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+a {
+    color: #ff4400;
+}
+
+/* ---------- 2. Header: logo on the left, menu on the right ---------- */
+header {
+    background-color: #ffffff;
+    padding: 14px 30px;
+    display: flex;                       /* puts the logo and the menu side by side */
+    justify-content: space-between;      /* logo far left, menu far right */
+    align-items: center;
+}
+
+.brand {
+    color: #111111;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.brand img {
+    height: 40px;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+/* each menu link looks like a rounded "pill" button */
+nav a {
+    color: #111111;
+    font-size: 15px;
+    text-decoration: none;
+    padding: 9px 18px;
+    border-radius: 30px;
+    margin-left: 4px;
+}
+
+nav a:hover {
+    background-color: #e9e9e9;
+}
+
+/* the page you are on: a dark pill */
+nav a.current {
+    background-color: #111111;
+    color: #ffffff;
+}
+
+/* ---------- 3. Main area and cards ---------- */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 20px;
+}
+
+/* a white card with big rounded corners */
+.card {
+    background-color: #ffffff;
+    border-radius: 28px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+/* rows of cards (grid = columns) */
+.row-2 {
+    display: grid;
+    grid-template-columns: 2fr 1fr;      /* first card twice as wide as the second */
+    gap: 20px;
+}
+
+.row-half {
+    display: grid;
+    grid-template-columns: 1fr 1fr;      /* 2 equal cards */
+    gap: 20px;
+}
+
+.row-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;  /* 3 equal cards */
+    gap: 20px;
+}
+
+.row-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;   /* 4 equal cards */
+    gap: 20px;
+}
+
+/* inside a row, the gap already spaces the cards */
+.row-2 .card, .row-half .card, .row-3 .card, .row-4 .card {
+    margin-bottom: 0;
+}
+
+.row-2, .row-half, .row-3, .row-4 {
+    margin-bottom: 20px;
+}
+
+/* ---------- 4. The pieces inside cards ---------- */
+/* a big number with a small grey unit after it, e.g. 271 runs */
+.big {
+    font-size: 44px;
+    margin: 0;
+    line-height: 1.1;
+}
+
+.unit {
+    font-size: 16px;
+    color: #9a9a9a;
+}
+
+/* small grey text */
+.label {
+    font-size: 13px;
+    color: #9a9a9a;
+    margin: 0;
+}
+
+/* an orange rounded badge, e.g. "10%" */
+.badge {
+    background-color: #ff4400;
+    color: #ffffff;
+    font-size: 13px;
+    padding: 3px 12px;
+    border-radius: 20px;
+    float: right;                        /* sits on the right of the card title */
+}
+
+/* a light grey rounded label, e.g. a player's role */
+.pill {
+    display: inline-block;
+    background-color: #e9e9e9;
+    color: #111111;
+    font-size: 13px;
+    padding: 3px 12px;
+    border-radius: 20px;
+}
+
+/* a small round icon in front of a card title */
+.icon {
+    display: inline-block;
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+    text-align: center;
+    border-radius: 50%;
+    background-color: #e9e9e9;
+    margin-right: 8px;
+}
+
+/* ---------- 5. The hero card (big dark card on the Home page) ---------- */
+.hero {
+    background-color: #111111;
+    color: #ffffff;
+    border-radius: 28px;
+    padding: 30px;
+    position: relative;                  /* so the logo and button can be placed inside it */
+    overflow: hidden;
+    min-height: 300px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.1;
+    margin: 70px 0 14px 0;
+    position: relative;                  /* keeps the text above the big logo */
+}
+
+.hero p {
+    color: #b9bec7;
+    max-width: 420px;
+    position: relative;
+}
+
+/* the big logo, faded, in the bottom right corner of the hero card */
+.hero .logo {
+    position: absolute;
+    right: -30px;
+    bottom: -40px;
+    width: 280px;
+    opacity: 0.25;                       /* 0 = invisible, 1 = fully visible */
+}
+
+/* the see-through pill at the top left */
+.hero .pill {
+    background-color: #3a414b;
+    color: #ffffff;
+}
+
+/* the round white arrow button in the bottom right corner */
+.round-button {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    width: 64px;
+    height: 64px;
+    line-height: 64px;
+    text-align: center;
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: #111111;
+    font-size: 26px;
+    text-decoration: none;
+}
+
+.round-button:hover {
+    background-color: #ff4400;
+    color: #ffffff;
+}
+
+/* ---------- 6. Star player and results ---------- */
+/* a round player photo next to a big number */
+.star img {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    float: right;                        /* photo on the right of the card */
+    border: 3px solid #ff4400;
+}
+
+/* keep "271 runs" on one line */
+.star .big {
+    white-space: nowrap;
+}
+
+/* the 10 PSL 2026 results as small circles: W = win, L = loss */
+.result {
+    display: inline-block;
+    width: 34px;
+    height: 34px;
+    line-height: 34px;
+    text-align: center;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 0 4px 6px 0;
+    background-color: #e9e9e9;
+    color: #9a9a9a;
+}
+
+.result.win {
+    background-color: #ff4400;
+    color: #ffffff;
+}
+
+/* one line per role in the "Squad by role" card */
+.role-line {
+    display: flex;
+    justify-content: space-between;      /* role name on the left, number on the right */
+    padding: 9px 0;
+    border-bottom: 1px solid #eef0f4;
+}
+
+/* a thin progress line, e.g. win rate 10% */
+.progress {
+    background-color: #e9e9e9;
+    height: 8px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.progress div {
+    background-color: #ff4400;
+    height: 8px;
+    border-radius: 8px;
+}
+
+/* ---------- 7. Player cards ---------- */
+.players {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 20px;
+}
+
+.player {
+    background-color: #ffffff;
+    border-radius: 28px;
+    padding: 12px 12px 18px 12px;
+    text-align: center;
+}
+
+.player:hover {
+    outline: 3px solid #ff4400;
+}
+
+.player img {
+    width: 100%;
+    display: block;
+    border-radius: 18px;
+    margin-bottom: 12px;
+}
+
+.player h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+/* ---------- 8. Lists and tables ---------- */
+ul {
+    padding-left: 20px;
+}
+
+ul li {
+    margin-bottom: 8px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;           /* no gaps between the cells */
+    font-size: 15px;
+}
+
+th, td {
+    padding: 12px 10px;
+    text-align: left;
+    border-bottom: 1px solid #eef0f4;
+}
+
+/* a wide table can scroll sideways inside its card (useful on phones) */
+.table-box {
+    overflow-x: auto;
+}
+
+/* table headings: small grey capitals */
+th {
+    font-size: 12px;
+    color: #9a9a9a;
+    text-transform: uppercase;
+    font-weight: normal;
+}
+
+/* the row under the mouse turns light grey */
+tr:hover td {
+    background-color: #f8f9fb;
+}
+
+/* ---------- 9. Forms and buttons ---------- */
+label {
+    display: block;
+    margin-top: 14px;
+    font-size: 14px;
+    color: #9a9a9a;
+}
+
+input, select {
+    box-sizing: border-box;              /* padding stays inside the width */
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 15px;
+    border: 1px solid #e4e6ec;
+    border-radius: 14px;
+    background-color: #f8f9fb;
+}
+
+/* the box you are typing in gets an orange border */
+input:focus, select:focus {
+    border-color: #ff4400;
+    outline: none;
+}
+
+button {
+    margin-top: 20px;
+    padding: 13px 28px;
+    font-size: 15px;
+    color: #ffffff;
+    background-color: #111111;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #ff4400;
+}
+
+/* ---------- 10. Footer ---------- */
+footer {
+    text-align: center;
+    font-size: 14px;
+    color: #9a9a9a;
+    padding: 30px 16px;
+}
+
+/* ---------- 11. Tablets (screens narrower than 1000px) ---------- */
+@media (max-width: 1000px) {
+    .row-3, .row-4 {
+        grid-template-columns: 1fr 1fr;  /* two cards per row */
+    }
+
+    /* the 3rd card of a row-3 fills the whole second line */
+    .row-3 .card:last-child {
+        grid-column: span 2;
+    }
+
+    .players {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+}
+
+/* ---------- 12. Phones (screens narrower than 750px) ---------- */
+@media (max-width: 750px) {
+    header {
+        display: block;                  /* logo above the menu */
+        text-align: center;
+        padding: 14px;
+    }
+
+    nav {
+        margin-top: 10px;
+    }
+
+    nav a {
+        padding: 6px 9px;
+        font-size: 13px;
+        margin-left: 0;                  /* all 4 links fit on one line */
+    }
+
+    .big {
+        font-size: 32px;
+    }
+
+    .row-2, .row-half, .row-3 {
+        grid-template-columns: 1fr;      /* one card per row */
+    }
+
+    .row-3 .card:last-child {
+        grid-column: auto;               /* back to normal width */
+    }
+
+    .card {
+        padding: 18px;                   /* a bit less space inside cards */
+    }
+
+    .row-4, .players {
+        grid-template-columns: 1fr 1fr;  /* two per row */
+    }
+
+    .hero h1 {
+        font-size: 30px;
+        margin-top: 40px;
+    }
+
+    .hero {
+        padding: 22px 22px 100px 22px;   /* room for the round button under the text */
+    }
+
+    main {
+        padding: 16px 12px;              /* cards use more of the small screen */
+    }
+
+    table {
+        font-size: 13px;
+    }
+}
