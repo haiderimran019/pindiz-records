@@ -85,7 +85,7 @@ Players (1) ────< (many) Performances (many) >──── (1) Matches
 | Member | Part | Must be able to explain |
 |---|---|---|
 | (Member 1) | HTML pages | header / nav / main / footer, `<table>`, `<ul>`, `<img alt>`, `<form>` and `<label for>`, relative links |
-| (Member 2) | CSS and design | external vs internal vs inline CSS, `.card` (white box with big rounded corners), `grid` rows of cards, `flex` header, `position: absolute` in the hero card, `:hover`, `opacity`, the Google font, the phone `@media` rule |
+| (Member 2) | CSS and design | external vs internal vs inline CSS, `.card` (white box with big rounded corners), `grid` rows of cards, `flex` header, `position: absolute` in the hero card, `:hover`, `opacity`, the Google font, the tablet and phone `@media` rules |
 | (Member 3) | Access tables and relationships | data types, AutoNumber vs Long Integer, primary and foreign keys, Required, validation rules, referential integrity |
 | (Member 4) | Access queries, forms, report, testing | each query's criteria, AND vs OR, the join in qryPlayerMatchRecords, the forms, the report, the tests |
 

@@ -254,11 +254,16 @@ main {
 /* ---------- 6. Star player and results ---------- */
 /* a round player photo next to a big number */
 .star img {
-    width: 64px;
-    height: 64px;
+    width: 56px;
+    height: 56px;
     border-radius: 50%;
     float: right;                        /* photo on the right of the card */
     border: 3px solid #ff4400;
+}
+
+/* keep "271 runs" on one line */
+.star .big {
+    white-space: nowrap;
 }
 
 /* the 10 PSL 2026 results as small circles: W = win, L = loss */
@@ -420,7 +425,23 @@ footer {
     padding: 30px 16px;
 }
 
-/* ---------- 11. Phones (screens narrower than 750px) ---------- */
+/* ---------- 11. Tablets (screens narrower than 1000px) ---------- */
+@media (max-width: 1000px) {
+    .row-3, .row-4 {
+        grid-template-columns: 1fr 1fr;  /* two cards per row */
+    }
+
+    /* the 3rd card of a row-3 fills the whole second line */
+    .row-3 .card:last-child {
+        grid-column: span 2;
+    }
+
+    .players {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+}
+
+/* ---------- 12. Phones (screens narrower than 750px) ---------- */
 @media (max-width: 750px) {
     header {
         display: block;                  /* logo above the menu */
@@ -433,8 +454,9 @@ footer {
     }
 
     nav a {
-        padding: 6px 10px;
-        font-size: 14px;
+        padding: 6px 9px;
+        font-size: 13px;
+        margin-left: 0;                  /* all 4 links fit on one line */
     }
 
     .big {
@@ -445,17 +467,29 @@ footer {
         grid-template-columns: 1fr;      /* one card per row */
     }
 
+    .row-3 .card:last-child {
+        grid-column: auto;               /* back to normal width */
+    }
+
+    .card {
+        padding: 18px;                   /* a bit less space inside cards */
+    }
+
     .row-4, .players {
         grid-template-columns: 1fr 1fr;  /* two per row */
     }
 
     .hero h1 {
-        font-size: 32px;
+        font-size: 30px;
         margin-top: 40px;
     }
 
     .hero {
-        padding-bottom: 100px;           /* room for the round button under the text */
+        padding: 22px 22px 100px 22px;   /* room for the round button under the text */
+    }
+
+    main {
+        padding: 16px 12px;              /* cards use more of the small screen */
     }
 
     table {
