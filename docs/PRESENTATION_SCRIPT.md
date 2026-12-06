@@ -1,5 +1,5 @@
 # Presentation script (10 minutes)
-**Slides:** [Group08_PindizPlayerRecords_Presentation.pptx](Group08_PindizPlayerRecords_Presentation.pptx). The speaker notes on every slide repeat this script.
+**Slides:** [Group08_PindizPlayerRecords_Presentation.pptx](Group08_PindizPlayerRecords_Presentation.pptx). The speaker notes on every slide repeat this script. Haider's full part is in [HAIDER_SCRIPT.md](HAIDER_SCRIPT.md).
 
 ## Timing
 | Time | Slide / part | Speaker |

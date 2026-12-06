@@ -45,7 +45,8 @@ pak-cricket/
 docs/                    DOCUMENTS FOR SUBMISSION AND VIVA
 ├── Group08_PindizPlayerRecords_Report.pdf   the project report
 ├── proposal.html        the revised proposal (+ Pindiz_Revised_Proposal.pdf)
-├── Group08_PindizPlayerRecords_Presentation.pptx   the slides, with speaker notes
+├── Group08_PindizPlayerRecords_Presentation.pptx   the slides, with speaker notes (+ .pdf copy)
+├── HAIDER_SCRIPT.md     the group leader's full speaking script
 ├── PRESENTATION_SCRIPT.md   who says what, demo steps, likely questions
 ├── SRS.md               requirements (what the system must do)
 ├── DDS.md               design (how it is built) + the SQL of the 6 queries
@@ -60,7 +61,9 @@ Player photos have the same number as the PlayerID in the database: `107.jpg` is
 | [docs/Group08_PindizPlayerRecords_Report.pdf](docs/Group08_PindizPlayerRecords_Report.pdf) | Project report, laid out as the format guide asks |
 | [docs/Pindiz_Revised_Proposal.pdf](docs/Pindiz_Revised_Proposal.pdf) | Revised proposal: the first one updated to Access, with a table of changes |
 | [docs/Group08_PindizPlayerRecords_Presentation.pptx](docs/Group08_PindizPlayerRecords_Presentation.pptx) | 6 slides for a 10-minute talk, speaker notes on each slide |
-| [docs/PRESENTATION_SCRIPT.md](docs/PRESENTATION_SCRIPT.md) | Timing, Haider's introduction, demo steps, viva answers |
+| [docs/Group08_PindizPlayerRecords_Presentation.pdf](docs/Group08_PindizPlayerRecords_Presentation.pdf) | PDF copy of the slides |
+| [docs/HAIDER_SCRIPT.md](docs/HAIDER_SCRIPT.md) | Haider's full script: introduction, project overview, testing, demo part, conclusion, leader viva answers |
+| [docs/PRESENTATION_SCRIPT.md](docs/PRESENTATION_SCRIPT.md) | Timing for the whole group, demo steps, viva answers |
 | [docs/SRS.md](docs/SRS.md) | Software requirements specification |
 | [docs/DDS.md](docs/DDS.md) | Design document, including the SQL View text of all 6 queries |
 | [docs/ALGORITHM.md](docs/ALGORITHM.md) | Algorithms for every part, in plain words |
@@ -69,8 +72,7 @@ Player photos have the same number as the PlayerID in the database: `107.jpg` is
 1. On Windows, build `database/Pindiz.accdb` with [ACCESS_GUIDE.md](database/ACCESS_GUIDE.md) and export `rptPlayerRecords.pdf` into `database/`.
 2. Take 6 Access screenshots and name them: `access-relationships.png`, `access-query.png` (qryFifties result), `access-form.png` (frmPerformances), `access-report.png` (rptPlayerRecords preview), `access-test-before.png` (15 wickets accepted, before the rule), `access-test-after.png` (the "Wickets must be 0 to 10." message).
 3. Put them in `docs/images/` and send them to Haider, who keeps the report source and prints the final PDF with the screenshots in Figures 5–10.
-4. Open the .pptx in PowerPoint and export a PDF copy.
-5. ZIP the whole folder as `BSCS_Group08_PindizPlayerRecords.zip`.
+4. ZIP the whole folder as `BSCS_Group08_PindizPlayerRecords.zip`.
 
 ## The website
 - **4 pages** with the same header, menu and footer on each.
