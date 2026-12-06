@@ -68,12 +68,15 @@ For PlayerID and MatchID, set **Default Value** to empty (delete the 0 Access pu
 ## Step 4: The 6 saved queries (Create → Query Design)
 | Save as | Tables | Fields | Criteria / Sort |
 |---|---|---|---|
-| qryFifties | Performances | PerformanceID, PlayerID, Runs | Runs: `>=50`. Sort Runs Descending |
-| qryStrongestToWeakest | Performances | PerformanceID, PlayerID, Runs | Runs: `Is Not Null`. Sort Runs Descending |
-| qry2026ThirtyPlus (AND) | Matches, Performances | MatchDate, PlayerID, Runs | MatchDate: `>=#01/01/2026#` **and** Runs: `>=30` (same Criteria row) |
-| qryTwoPlayers (OR) | Performances | PlayerID, MatchID, Runs, Wickets | PlayerID: `101` on the Criteria row, `105` on the **or** row |
+| qryFifties | Players, Performances | PlayerName, Runs | Runs: `>=50`. Sort Runs Descending |
+| qryStrongestToWeakest | Players, Performances | PlayerName, Runs | Runs: `Is Not Null`. Sort Runs Descending |
+| qry2026ThirtyPlus (AND) | all 3 tables | PlayerName, MatchDate, Runs | MatchDate: `>=#01/01/2026#` **and** Runs: `>=30` (same Criteria row). Sort Runs Descending |
+| qryTwoPlayers (OR) | Players, Performances | PlayerID, PlayerName, MatchID, Runs, Wickets | PlayerID: `101` on the Criteria row, `105` on the **or** row. Sort PlayerID Ascending |
 | qryBowlers (selected fields + sort) | Players | PlayerName, Country, Role | Role: `"Bowler"` (untick Show). Sort PlayerName Ascending |
 | qryPlayerMatchRecords (related tables) | all 3 tables | PlayerName, Role, MatchDate, Season, Runs, Wickets | Sort PlayerName Ascending, then MatchDate Ascending |
+
+Adding the Players table shows each player's **name** instead of only a number. Access joins the tables by itself because of the relationships from Step 3.
+The SQL that Access writes for each query (Home → View → **SQL View**) is in [docs/DDS.md](../docs/DDS.md), section 5, in case the teacher asks.
 
 Expected rows: 10, 105, 19, 20, 6, 129. The fixed date used in a query is **1 January 2026** (qry2026ThirtyPlus).
 
