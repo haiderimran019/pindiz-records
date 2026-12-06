@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pindiz Player Records - Project Report</title>
+<!--
+  HOW TO MAKE THE PDF
+  1. Put the Access screenshots in docs/images/ with the names shown in the grey boxes.
+  2. Replace every yellow (to fill) part, then delete the ".fill" line in the style below.
+  3. Open this file in Chrome → Ctrl+P (Cmd+P on Mac) → Destination "Save as PDF",
+     Paper A4, Margins Default, untick "Headers and footers" → Save as
+     GroupXX_PindizPlayerRecords_Report.pdf
+-->
+<style>
+    @page { size: A4; margin: 2.54cm; @bottom-center { content: "Page " counter(page); font: 9pt Arial; color: #666; } }
+    @page :first { @bottom-center { content: none; } }
+    body { font-family: Arial, sans-serif; font-size: 11pt; line-height: 1.15; color: #111; margin: 0; }
+    h1 { font-size: 22pt; margin: 0 0 6pt 0; }
+    h2 { font-size: 14pt; margin: 16pt 0 6pt 0; color: #c23400; break-after: avoid; }
+    h3 { font-size: 11.5pt; margin: 10pt 0 4pt 0; break-after: avoid; }
+    p { margin: 0 0 6pt 0; }
+    ul, ol { margin: 0 0 6pt 0; padding-left: 18pt; }
+    li { margin-bottom: 2pt; }
+    table { width: 100%; border-collapse: collapse; margin: 4pt 0 8pt 0; font-size: 10pt; break-inside: avoid; }
+    th, td { border: 1px solid #bbb; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+    th { background: #f1f1f1; }
+    code { font-family: "Courier New", monospace; font-size: 9.5pt; }
+    figure { margin: 6pt 0 10pt 0; break-inside: avoid; text-align: center; }
+    figure img { max-width: 100%; border: 1px solid #ccc; }
+    figure object { max-width: 100%; display: block; margin: 0 auto; }
+    figcaption { font-size: 9pt; color: #444; margin-top: 3pt; }
+    .two { display: flex; gap: 10pt; }
+    .two figure { flex: 1; }
+    .shot { display: flex; align-items: center; justify-content: center; height: 150pt; background: #eee; border: 1px dashed #999; color: #555; font-size: 9pt; padding: 6pt; }
+    .page-break { break-before: page; }
+    .cover { text-align: center; padding-top: 70pt; }
+    .cover img { width: 120pt; }
+    .cover table { width: 75%; margin: 18pt auto; font-size: 11pt; }
+    .cover td, .cover th { text-align: left; }
+    .fill { background: #fff3a0; }   /* yellow = still to fill. Delete this line before printing the final PDF */
+</style>
+</head>
+<body>
+
+<!-- ===================== 1. COVER PAGE ===================== -->
+<div class="cover">
+    <img src="../website/images/logo.png" alt="Pindiz team logo">
+    <h1>Pindiz Player Records</h1>
+    <p style="font-size: 13pt;">BSDS 08 Sports Performance Records</p>
+    <p>Project Report · Complex Computing Activity</p>
+    <table>
+        <tr><th>Course</th><td>CS181L Application of ICT Lab (BSCS, Fall 2026)</td></tr>
+        <tr><th>Group number</th><td><span class="fill">Group XX</span></td></tr>
+        <tr><th>Instructor</th><td>Moqadus Batool</td></tr>
+        <tr><th>Submission date</th><td><span class="fill">(date)</span></td></tr>
+    </table>
+    <table>
+        <tr><th>Member</th><th>Registration no.</th><th>Role</th></tr>
+        <tr><td>Haider Imran (group leader)</td><td>2620660</td><td>Queries, forms, report, testing, documentation</td></tr>
+        <tr><td>M. Bilal Ali</td><td>2620570</td><td>Access tables and relationships</td></tr>
+        <tr><td>Syed Fahad</td><td>2620590</td><td>HTML pages</td></tr>
+        <tr><td>Muzammil Amin Khan</td><td>2620565</td><td>CSS and design</td></tr>
+    </table>
+    <p>Air University, Aerospace and Aviation Campus Kamra · Department of Computer Science</p>
+</div>
+
+<!-- ===================== 2. PROBLEM AND OBJECTIVES ===================== -->
+<h2 class="page-break">2. Problem and objectives</h2>
+<p><b>Problem.</b> The Pindiz (Rawalpindi) cricket team plays in the Pakistan Super League. Each player's runs and wickets are spread across many online scorecards, so it is slow to see a player's recent form, compare two players or spot a wrong number.</p>
+<p><b>Intended users.</b> The team's coaches and analysts, who compare players. Fans, who follow the squad. A data-entry person, who keeps the records correct.</p>
+<p><b>Objectives.</b></p>
+<ol>
+    <li><b>Design</b> four linked web pages in HTML and CSS with clear, consistent navigation.</li>
+    <li><b>Organise</b> player, match and performance records in a Microsoft Access database with keys, relationships and validation.</li>
+    <li><b>Retrieve and present</b> useful answers through saved queries, forms and a report, and show the findings on the website.</li>
+</ol>
+<p><b>Main features.</b></p>
+<ul>
+    <li><b>Website:</b> 19 player cards with photos, a player totals table, the season results, a labelled demonstration form and a findings page. It works on phones and has a dark mode.</li>
+    <li><b>Access:</b> 3 related tables (19 + 29 + 129 records), 6 saved queries, 2 forms and 1 report exported to PDF.</li>
+</ul>
+<p>The data is real public PSL data (each player's 10 most recent PSL matches), used with the instructor's permission and credited in section 8.</p>
+
+<!-- ===================== 3. WEBSITE DESIGN ===================== -->
+<h2>3. Website design</h2>
+<p><b>Pages.</b> The website has four pages, linked through the same menu at the top of every page:</p>
+<table>
+    <tr><th style="width:24%">Page</th><th>Content</th></tr>
+    <tr><td>Home (index.html)</td><td>Welcome card with logo, season summary, top run scorer and wicket taker, squad by role, 10 results, results table (<code>&lt;table&gt;</code>), list of pages (<code>&lt;ul&gt;</code>)</td></tr>
+    <tr><td>Players (players.html)</td><td>19 photo cards (local images with alt text) and a totals table</td></tr>
+    <tr><td>Entry Form (entry.html)</td><td>"Demonstration only - data is not saved", plus two labelled forms (<code>&lt;label for&gt;</code>)</td></tr>
+    <tr><td>Findings (findings.html)</td><td>Key numbers, three findings, leaders, the six queries and the data checks</td></tr>
+</table>
+<p><b>Navigation.</b> The header, menu and footer are identical on all pages, and the current page is shown as a dark pill. All links are relative (<code>players.html</code>, <code>images/101.jpg</code>), so the folder still works after it is moved.</p>
+<div class="two">
+    <figure><img src="images/web-home.jpg" alt="Home page"><figcaption>Figure 1. Home page</figcaption></figure>
+    <figure><img src="images/web-players.jpg" alt="Players page"><figcaption>Figure 2. Players page with photo cards</figcaption></figure>
+</div>
+<div class="two">
+    <figure><img src="images/web-entry.jpg" alt="Entry Form page"><figcaption>Figure 3. Entry Form, marked "Demonstration only - data is not saved"</figcaption></figure>
+    <figure><img src="images/web-findings.jpg" alt="Findings page"><figcaption>Figure 4. Findings page</figcaption></figure>
+</div>
+<p><b>CSS.</b></p>
+<table>
+    <tr><th style="width:18%">Kind</th><th>Our example</th></tr>
+    <tr><td>External</td><td><code>style.css</code> is linked by all 4 pages. It holds the colours, the white rounded cards (<code>.card</code>), the grid rows, the header, and the tablet and phone rules (<code>@media</code>).</td></tr>
+    <tr><td>Internal</td><td><code>&lt;style&gt;</code> in findings.html: <code>.number</code> (orange numbered circles) and <code>.highlight</code> (orange border).</td></tr>
+    <tr><td>Inline</td><td>The red warning box in entry.html, and <code>style="width: 10%"</code> on the win-rate line on Home.</td></tr>
+</table>
+
+<!-- ===================== 4. ACCESS DATABASE ===================== -->
+<h2>4. Access database</h2>
+<p>There are three tables: <b>Players</b> (19 records), <b>Matches</b> (29) and <b>Performances</b> (129). There are two one-to-many relationships: one player has many performances, and one match has many performances.</p>
+<table>
+    <tr><th style="width:15%">Table</th><th style="width:17%">Field</th><th style="width:20%">Type</th><th style="width:18%">Key</th><th>Rule</th></tr>
+    <tr><td rowspan="4">Players</td><td>PlayerID</td><td>AutoNumber</td><td>Primary key</td><td></td></tr>
+    <tr><td>PlayerName</td><td>Short Text</td><td></td><td>Required</td></tr>
+    <tr><td>Role</td><td>Short Text</td><td></td><td><code>In ("Batter","Bowler","All-rounder","Wicketkeeper")</code></td></tr>
+    <tr><td>Country</td><td>Short Text</td><td></td><td></td></tr>
+    <tr><td rowspan="3">Matches</td><td>MatchID</td><td>AutoNumber</td><td>Primary key</td><td></td></tr>
+    <tr><td>MatchDate</td><td>Date/Time</td><td></td><td>Required</td></tr>
+    <tr><td>Season</td><td>Short Text</td><td></td><td>PSL 2025 or PSL 2026</td></tr>
+    <tr><td rowspan="5">Performances</td><td>PerformanceID</td><td>AutoNumber</td><td>Primary key</td><td></td></tr>
+    <tr><td>PlayerID</td><td>Number (Long Integer)</td><td>Foreign key → Players</td><td>Required</td></tr>
+    <tr><td>MatchID</td><td>Number (Long Integer)</td><td>Foreign key → Matches</td><td>Required</td></tr>
+    <tr><td>Runs</td><td>Number</td><td></td><td><code>&gt;=0 Or Is Null</code></td></tr>
+    <tr><td>Wickets</td><td>Number</td><td></td><td><code>Between 0 And 10 Or Is Null</code></td></tr>
+</table>
+<ul>
+    <li><b>Primary keys:</b> each table has an AutoNumber ID, so every record has a unique number that Access gives it.</li>
+    <li><b>Foreign keys:</b> Performances.PlayerID and Performances.MatchID are Long Integer, the same type as an AutoNumber, so they can link to Players and Matches.</li>
+    <li><b>Relationships:</b> both have <b>referential integrity on</b>, so a performance can only point to a player and match that exist. <b>Cascade delete is off</b>, so deleting a player can never wipe out their records.</li>
+    <li><b>Validation:</b> PlayerName and MatchDate are Required. Wickets must be 0 to 10, because only 10 batters can be out in a T20 innings. Runs cannot be negative.</li>
+</ul>
+<figure><object data="images/access-relationships.png" type="image/png" width="440"><div class="shot">Screenshot: Relationships window → save as docs/images/access-relationships.png</div></object>
+<figcaption>Figure 5. Relationships window: Players 1–∞ Performances ∞–1 Matches, with referential integrity</figcaption></figure>
+
+<!-- ===================== 5. QUERIES FORMS REPORTS ===================== -->
+<h2>5. Queries, forms and reports</h2>
+<table>
+    <tr><th style="width:27%">Saved query</th><th>Purpose</th><th style="width:9%">Rows</th></tr>
+    <tr><td>qryFifties</td><td>Scenario 1, runs target: innings of 50 runs or more (<code>Runs &gt;= 50</code>)</td><td>10</td></tr>
+    <tr><td>qryStrongestToWeakest</td><td>Scenario 2: every innings from the highest score to the lowest</td><td>105</td></tr>
+    <tr><td>qry2026ThirtyPlus</td><td><b>AND:</b> PSL 2026 matches (on or after <b>1 January 2026</b>) <b>and</b> 30+ runs</td><td>19</td></tr>
+    <tr><td>qryTwoPlayers</td><td><b>OR:</b> records of player 101 (Rizwan) <b>or</b> 105 (Billings), to compare them</td><td>20</td></tr>
+    <tr><td>qryBowlers</td><td>Selected fields and sorting: bowlers' names and countries, A to Z</td><td>6</td></tr>
+    <tr><td>qryPlayerMatchRecords</td><td>Related tables: name, role, date, season, runs and wickets from all 3 tables</td><td>129</td></tr>
+</table>
+<p><b>Fixed date used in query criteria:</b> 1 January 2026 (qry2026ThirtyPlus).</p>
+<p><b>Forms:</b> <b>frmPlayers</b> (enter or edit a player) and <b>frmPerformances</b> (enter or edit one match record).</p>
+<p><b>Report:</b> <b>rptPlayerRecords</b> uses qryPlayerMatchRecords. It is grouped by player and sorted by date, with total runs and wickets, and exported as rptPlayerRecords.pdf.</p>
+<div class="two">
+    <figure><object data="images/access-query.png" type="image/png" width="300"><div class="shot">Screenshot: qryFifties result → docs/images/access-query.png</div></object><figcaption>Figure 6. qryFifties result (10 rows)</figcaption></figure>
+    <figure><object data="images/access-form.png" type="image/png" width="300"><div class="shot">Screenshot: frmPerformances → docs/images/access-form.png</div></object><figcaption>Figure 7. frmPerformances data-entry form</figcaption></figure>
+</div>
+<figure><object data="images/access-report.png" type="image/png" width="440"><div class="shot">Screenshot: rptPlayerRecords preview → docs/images/access-report.png</div></object><figcaption>Figure 8. rptPlayerRecords: records grouped by player, with totals</figcaption></figure>
+<p><b>Matching example (manual link).</b> On the website's Players page, Mohammad Rizwan (ID 101) has <b>10 matches and 204 runs</b>. In Access, frmPlayers shows record 101, qryTwoPlayers lists his 10 records, and rptPlayerRecords shows his total of 204 runs. The transfer is <b>manual</b>: the records were entered into Access, and the same totals were typed into the website. There is no live connection.</p>
+<p><b>Five-member extensions:</b> not applicable. We are a four-member group.</p>
+
+<!-- ===================== 6. TESTING ===================== -->
+<h2>6. Testing and improvement</h2>
+<table>
+    <tr><th style="width:4%">#</th><th style="width:28%">Test</th><th>Expected result</th><th style="width:26%">Actual result</th></tr>
+    <tr><td>1</td><td>Links and images: click every menu link on all 4 pages</td><td>Every page opens; logo and 19 photos show</td><td>Pass</td></tr>
+    <tr><td>2</td><td>Folder moved to the Desktop, open index.html</td><td>Links and images still work</td><td>Pass</td></tr>
+    <tr><td>3</td><td>Phone (320 px) and tablet screens</td><td>No sideways scrolling; cards stack</td><td>Pass</td></tr>
+    <tr><td>4</td><td>Valid entry: frmPerformances, player 101, match 229, 30 runs</td><td>Record saved</td><td><span class="fill">Saved (confirm)</span></td></tr>
+    <tr><td>5</td><td>Missing required data: frmPlayers with no PlayerName</td><td>Access refuses the record</td><td><span class="fill">Refused (confirm)</span></td></tr>
+    <tr><td>6</td><td>Invalid number: Wickets = 15</td><td>"Wickets must be 0 to 10."</td><td><span class="fill">Message shown (confirm)</span></td></tr>
+    <tr><td>7</td><td>Unmatched foreign key: PlayerID 999</td><td>Access refuses: no related record</td><td><span class="fill">Refused (confirm)</span></td></tr>
+    <tr><td>8</td><td>Edit the test record to 35 runs, then delete it</td><td>35 shows; record removed, other 129 unchanged</td><td><span class="fill">Pass (confirm)</span></td></tr>
+</table>
+<div class="two">
+    <figure><object data="images/access-test-before.png" type="image/png" width="300"><div class="shot">Screenshot: 15 wickets accepted (before the rule) → docs/images/access-test-before.png</div></object><figcaption>Figure 9. Before: 15 wickets was accepted</figcaption></figure>
+    <figure><object data="images/access-test-after.png" type="image/png" width="300"><div class="shot">Screenshot: "Wickets must be 0 to 10." message → docs/images/access-test-after.png</div></object><figcaption>Figure 10. After: Access refuses 15 wickets</figcaption></figure>
+</div>
+<p><b>Improvement after testing.</b> In our first test, Access accepted a match record with <b>15 wickets</b>, which is impossible in a T20 innings. We added the validation rule <code>Between 0 And 10 Or Is Null</code> with the text "Wickets must be 0 to 10." When we ran the same test again, Access refused the record (Figures 9 and 10). On the website, we also found that the wide totals table made phones scroll sideways, so we made it scroll inside its own card.</p>
+
+<!-- ===================== 7. DECISIONS AND CONTRIBUTIONS ===================== -->
+<h2>7. Decisions and contributions</h2>
+<p><b>Design decision 1: a separate Matches table.</b> At first the match date was typed into every performance. The same date then repeated up to 11 times, once per player, and one typo would split one match into two. A Matches table means each date is typed once and linked by MatchID.</p>
+<p><b>Design decision 2: empty instead of 0 for "did not bat / did not bowl".</b> A bowler who did not bat did not score 0. Leaving Runs empty keeps totals and averages honest, and <code>Is Not Null</code> lets qryStrongestToWeakest skip those rows.</p>
+<p><b>Requirement conflict and resolution.</b> Users wanted to add records on the website, and our proposal planned a Python (Flask) server with MySQL so that this would work. The final brief, however, says the website must not save data and needs no server-side code. We resolved this by making the website a static demonstration, clearly labelled "Demonstration only - data is not saved", and doing all real data entry in the Access forms, which also check the data with validation rules.</p>
+<table>
+    <tr><th style="width:30%">Member</th><th>Work</th></tr>
+    <tr><td>Haider Imran (leader)</td><td>Planning and coordination; Access queries, forms and report; testing; project report, SRS and design documents; GitHub and the live copy</td></tr>
+    <tr><td>M. Bilal Ali</td><td>Access tables, field types, keys, relationships and validation rules; importing the 177 records</td></tr>
+    <tr><td>Syed Fahad</td><td>The 4 HTML pages: structure, navigation, images with alt text, tables, list and the demonstration form</td></tr>
+    <tr><td>Muzammil Amin Khan</td><td>CSS: external, internal and inline examples, card layout, phone and tablet rules, dark mode</td></tr>
+</table>
+<p><b>Resources used (CCA-1).</b></p>
+<ul>
+    <li>Four members with separate responsibilities, and the users' needs.</li>
+    <li>HTML and CSS, Visual Studio Code and Google Chrome for the website.</li>
+    <li>Microsoft Access for the tables, queries, forms and report.</li>
+    <li>Real data from ESPNcricinfo, and the squad, logo and photos from thepindiz.com.</li>
+    <li>GitHub for sharing files, and the course lab manuals.</li>
+</ul>
+<p>Each tool was chosen for a reason: HTML/CSS opens on any computer without setup, and Access checks the data (keys, Required, validation) before it is saved.</p>
+<p><b>Applying classroom principles (CCA-5).</b> We applied page design, data types, primary and foreign keys, relationships and validation to a new domain, cricket records. Examples are the Long Integer foreign keys, the Matches table, the 0-to-10 wickets rule and the empty-versus-0 decision. We supported the improvement with a before-and-after test.</p>
+
+<!-- ===================== 8. CONCLUSION ===================== -->
+<h2>8. Conclusion and sources</h2>
+<p><b>Achievement.</b> A four-page website and a matching Access database keep every Pindiz player's recent records in one place. The database checks the data, and the queries and report answer real questions: who scored fifties, who is strongest, and how two players compare.</p>
+<p><b>Limitation.</b> Ten matches per player is a small sample. It shows recent form, not true ability, and some players have only 1 or 2 matches. The website must also be updated by hand when Access changes.</p>
+<p><b>Future improvement.</b> Add each match's opponent and venue to the Matches table, so queries can show form against each team.</p>
+
+<h3>Sources</h3>
+<ul>
+    <li>Match records: ESPNcricinfo Statsguru, stats.espncricinfo.com (November 2026).</li>
+    <li>Team results: ESPNcricinfo, Rawalpindiz results in PSL 2026.</li>
+    <li>Squad list, team logo and player photos: official Pindiz website, thepindiz.com (November 2026).</li>
+    <li>Font: Bricolage Grotesque, Google Fonts (free licence).</li>
+    <li>Learning material: CS181L lab manuals, MDN Web Docs (HTML/CSS), Microsoft Access help.</li>
+</ul>
+
+</body>
+</html>

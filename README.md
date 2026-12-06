@@ -7,7 +7,7 @@ A 4-page website and a Microsoft Access database that keep the records of every 
 CS181L Application of ICT Lab · Complex Computing Activity · BSDS 08 Sports Performance Records
 Air University, Aerospace and Aviation Campus Kamra · Instructor: Moqadus Batool
 
-**On this page:** [How to open it](#how-to-open-it) · [Project structure](#project-structure) · [The website](#the-website) · [The database](#the-database) · [Checklist](#checklist-every-requirement-and-where-it-is) · [Who explains what](#who-explains-what) · [Team](#team) · [Sources](#sources)
+**On this page:** [How to open it](#how-to-open-it) · [Project structure](#project-structure) · [Documents](#documents) · [Finish the submission](#how-to-finish-the-submission) · [The website](#the-website) · [The database](#the-database) · [Checklist](#checklist-every-requirement-and-where-it-is) · [Who explains what](#who-explains-what) · [Team](#team) · [Sources](#sources)
 
 ---
 
@@ -24,7 +24,6 @@ Two folders: `website` for the website, and `database` for Access.
 ```
 pak-cricket/
 ├── README.md            this file: start here
-├── REPORT.md            draft text for the PDF report
 ├── vercel.json          tells Vercel the website is in the "website" folder
 │
 ├── website/             THE WEBSITE (open index.html)
@@ -42,8 +41,37 @@ pak-cricket/
     ├── players.csv      19 players        ─┐
     ├── matches.csv      29 matches         ├─ the data, ready to import into Access
     └── performances.csv 129 match records ─┘
+
+docs/                    DOCUMENTS FOR SUBMISSION AND VIVA
+├── report.html          the project report (print to PDF)
+├── proposal.html        the revised proposal (+ Pindiz_Revised_Proposal.pdf)
+├── GroupXX_PindizPlayerRecords_Presentation.pptx   the slides, with speaker notes
+├── PRESENTATION_SCRIPT.md   who says what, demo steps, likely questions
+├── SRS.md               requirements (what the system must do)
+├── DDS.md               design (how it is built) + the SQL of the 6 queries
+├── ALGORITHM.md         step-by-step logic of every part
+└── images/              website screenshots used in the report
 ```
 Player photos have the same number as the PlayerID in the database: `107.jpg` is player 107, Kamran Ghulam.
+
+## Documents
+| Document | What it is |
+|---|---|
+| [docs/report.html](docs/report.html) | Project report, laid out as the format guide asks. Print to PDF in Chrome |
+| [docs/Pindiz_Revised_Proposal.pdf](docs/Pindiz_Revised_Proposal.pdf) | Revised proposal: the first one updated to Access, with a table of changes |
+| [docs/GroupXX_PindizPlayerRecords_Presentation.pptx](docs/GroupXX_PindizPlayerRecords_Presentation.pptx) | 6 slides for a 10-minute talk, speaker notes on each slide |
+| [docs/PRESENTATION_SCRIPT.md](docs/PRESENTATION_SCRIPT.md) | Timing, Haider's introduction, demo steps, viva answers |
+| [docs/SRS.md](docs/SRS.md) | Software requirements specification |
+| [docs/DDS.md](docs/DDS.md) | Design document, including the SQL View text of all 6 queries |
+| [docs/ALGORITHM.md](docs/ALGORITHM.md) | Algorithms for every part, in plain words |
+
+## How to finish the submission
+1. On Windows, build `database/Pindiz.accdb` with [ACCESS_GUIDE.md](database/ACCESS_GUIDE.md) and export `rptPlayerRecords.pdf`.
+2. Take 6 Access screenshots and save them in `docs/images/` with these exact names: `access-relationships.png`, `access-query.png` (qryFifties), `access-form.png`, `access-report.png`, `access-test-before.png`, `access-test-after.png`. The report picks them up by itself.
+3. In `docs/report.html`: replace **Group XX** and the date, then delete the line `.fill { background: #fff3a0; }`.
+4. Open `docs/report.html` in Chrome → Ctrl+P → Save as PDF (A4, untick "Headers and footers") → `GroupXX_PindizPlayerRecords_Report.pdf`.
+5. Open the .pptx in PowerPoint, replace XX in the file name, and export a PDF copy too.
+6. ZIP the whole folder as `BSCS_GroupXX_PindizPlayerRecords.zip`.
 
 ## The website
 - **4 pages** with the same header, menu and footer on each.
@@ -93,19 +121,19 @@ Players (1) ────< (many) Performances (many) >──── (1) Matches
 | At least 8 + 8 + 16 records | 19 + 29 + 129 |
 | 6 saved select queries (2 scenario, AND, OR, sort, related tables) | see list above |
 | 2 data-entry forms, 1 query-based report as PDF | frmPlayers, frmPerformances, rptPlayerRecords |
-| Testing: navigation, valid entry, missing value, invalid number, unmatched foreign key | REPORT.md, section 7 |
+| Testing: navigation, valid entry, missing value, invalid number, unmatched foreign key | docs/report.html, section 6 |
 | Enter, edit and delete one temporary record | ACCESS_GUIDE.md, step 7 |
-| Report, README, ZIP | REPORT.md → PDF; this file; `BSCS_GroupXX_PindizPlayerRecords.zip` |
+| Report, presentation, README, ZIP | docs/report.html → PDF; docs/*.pptx; this file; `BSCS_GroupXX_PindizPlayerRecords.zip` |
 
 ---
 
 ## Who explains what
 | Member | Part | Must be able to explain |
 |---|---|---|
-| (Member 1) | HTML pages | header / nav / main / footer, `<table>`, `<ul>`, `<img alt>`, `<form>` and `<label for>`, relative links |
-| (Member 2) | CSS, design and dark mode | external vs internal vs inline CSS, `.card`, `grid` rows of cards, `flex` header, `position: absolute` in the hero card, `:hover`, `opacity`, the Google font, the tablet and phone `@media` rules, and how `dark-mode.js` + `body.dark` work |
-| (Member 3) | Access tables and relationships | data types, AutoNumber vs Long Integer, primary and foreign keys, Required, validation rules, referential integrity |
-| (Member 4) | Access queries, forms, report, testing | each query's criteria, AND vs OR, the join in qryPlayerMatchRecords, the forms, the report, the tests |
+| Syed Fahad | HTML pages | header / nav / main / footer, `<table>`, `<ul>`, `<img alt>`, `<form>` and `<label for>`, relative links |
+| Muzammil Amin Khan | CSS, design and dark mode | external vs internal vs inline CSS, `.card`, `grid` rows of cards, `flex` header, `position: absolute` in the hero card, `:hover`, `opacity`, the Google font, the tablet and phone `@media` rules, and how `dark-mode.js` + `body.dark` work |
+| M. Bilal Ali | Access tables and relationships | data types, AutoNumber vs Long Integer, primary and foreign keys, Required, validation rules, referential integrity |
+| Haider Imran (leader) | Access queries, forms, report, testing, documents | each query's criteria, AND vs OR, the join in qryPlayerMatchRecords, the forms, the report, the tests |
 
 ### Small changes the teacher may ask for (practise these)
 | Ask | Change | File |
@@ -126,10 +154,10 @@ Players (1) ────< (many) Performances (many) >──── (1) Matches
 ## Team
 | Name | Registration no. | Part |
 |---|---|---|
-| (Member 1) | (reg no.) | HTML pages |
-| (Member 2) | (reg no.) | CSS, design and dark mode |
-| (Member 3) | (reg no.) | Access tables and relationships |
-| (Member 4) | (reg no.) | Access queries, forms, report, testing |
+| Haider Imran (group leader) | 2620660 | Access queries, forms, report, testing, documents |
+| M. Bilal Ali | 2620570 | Access tables, keys, relationships, validation, data import |
+| Syed Fahad | 2620590 | HTML pages |
+| Muzammil Amin Khan | 2620565 | CSS, design and dark mode |
 
 ## Sources
 - Match records: ESPNcricinfo Statsguru, https://stats.espncricinfo.com (November 2026). Each player's 10 most recent PSL matches from the last 2 years.
