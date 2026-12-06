@@ -4,3 +4,9 @@
 .vercel
 # Report source: kept locally, the PDF is the submitted copy
 docs/report.html
+# Kept locally only, not in the repo: scripts, PDFs, slides, proposal, screenshots
+docs/*.pdf
+docs/*.pptx
+docs/*_SCRIPT.md
+docs/proposal.html
+docs/images/
