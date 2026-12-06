@@ -1,10 +1,4 @@
-# the Gemini API key - never put it online
-api/key.txt
-.env
-# Python and system files
-__pycache__/
-*.pyc
+# Mac system files
 .DS_Store
+# Vercel settings for this computer
 .vercel
-.env*
-.venv/

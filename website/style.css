@@ -1,0 +1,295 @@
+/* style.css - EXTERNAL CSS, shared by all 4 pages.
+   Change something here and every page changes.
+
+   COLOURS (Pindiz team colours):
+     #191e24  navy        header, footer, table headings, player cards
+     #ff4400  orange      main colour: links, buttons, big numbers
+     #b6f83f  lime        small highlights
+     #f5f6f8  light grey  page background
+     #ffffff  white       boxes
+     #222222  dark grey   text
+*/
+
+/* ---------- 1. Whole page ---------- */
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #222222;
+    background-color: #f5f6f8;
+}
+
+h1, h2, h3 {
+    margin-top: 0;
+}
+
+/* section titles: centred and orange */
+h2 {
+    text-align: center;
+    color: #ff4400;
+    margin: 36px 0 20px 0;
+}
+
+a {
+    color: #ff4400;
+}
+
+/* ---------- 2. Header and navigation ---------- */
+header {
+    background-color: #191e24;
+    text-align: center;
+    padding: 18px 16px 12px 16px;
+    border-bottom: 4px solid #ff4400;
+}
+
+.brand {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.brand img {
+    height: 54px;
+    vertical-align: middle;
+    margin-right: 10px;
+}
+
+nav {
+    margin-top: 12px;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    margin: 0 12px;
+    padding-bottom: 4px;
+}
+
+/* hover: a lime line appears under the link */
+nav a:hover {
+    border-bottom: 2px solid #b6f83f;
+}
+
+/* the page you are on gets an orange line */
+nav a.current {
+    border-bottom: 2px solid #ff4400;
+}
+
+/* ---------- 3. Main area, boxes and number tiles ---------- */
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+
+.box {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px #dcdfe4;   /* a soft grey shadow under the box */
+}
+
+/* the big dark welcome box at the top of the Home page */
+.hero {
+    background-color: #191e24;
+    color: #ffffff;
+    text-align: center;
+    border-radius: 12px;
+    padding: 30px 20px;
+    border-bottom: 6px solid #ff4400;
+}
+
+.hero h1 {
+    font-size: 34px;
+    margin: 10px 0;
+}
+
+.hero p {
+    color: #cccccc;
+    max-width: 600px;
+    margin: 0 auto;              /* auto left and right = centred */
+}
+
+.center {
+    text-align: center;
+}
+
+.small {
+    font-size: 13px;
+    color: #666666;
+}
+
+/* a row of big numbers, e.g. Played 10, Won 1 ... (4 in a row) */
+.tiles {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.tile {
+    background-color: #ffffff;
+    border-top: 5px solid #ff4400;   /* orange strip on top of each tile */
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    box-shadow: 0 2px 8px #dcdfe4;
+}
+
+.tile b {
+    display: block;
+    font-size: 32px;
+    color: #ff4400;
+}
+
+.tile span {
+    font-size: 14px;
+    color: #666666;
+}
+
+/* two boxes side by side */
+.two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* ---------- 4. Player cards ---------- */
+/* 4 cards in each row */
+.cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 16px;
+}
+
+.card {
+    background-color: #191e24;
+    color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;            /* keeps the photo inside the rounded corners */
+    text-align: center;
+    padding-bottom: 12px;
+}
+
+.card:hover {
+    outline: 3px solid #ff4400;  /* orange frame when the mouse is over a card */
+}
+
+.card img {
+    width: 100%;
+    display: block;
+}
+
+.card h3 {
+    font-size: 15px;
+    margin: 10px 8px 2px 8px;
+}
+
+.card p {
+    margin: 0;
+    font-size: 13px;
+    color: #b6f83f;
+}
+
+/* ---------- 5. Lists and tables ---------- */
+ul li {
+    margin-bottom: 6px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;   /* no gaps between the cells */
+    font-size: 14px;
+}
+
+th, td {
+    border-bottom: 1px solid #e1e3e7;
+    padding: 8px 10px;
+    text-align: left;
+}
+
+th {
+    background-color: #191e24;
+    color: #ffffff;
+}
+
+/* every second row is light grey, so long tables are easier to read */
+tr:nth-child(even) td {
+    background-color: #f5f6f8;
+}
+
+/* the row under the mouse turns light orange */
+tr:hover td {
+    background-color: #ffe9e0;
+}
+
+/* ---------- 6. Forms and buttons ---------- */
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input, select {
+    box-sizing: border-box;      /* padding stays inside the width */
+    width: 100%;
+    padding: 9px;
+    font-size: 15px;
+    border: 1px solid #bbbbbb;
+    border-radius: 6px;
+}
+
+/* the box you are typing in gets an orange border */
+input:focus, select:focus {
+    border-color: #ff4400;
+    outline: none;
+}
+
+button {
+    margin-top: 16px;
+    padding: 10px 24px;
+    font-size: 15px;
+    color: #ffffff;
+    background-color: #ff4400;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #191e24;
+}
+
+/* ---------- 7. Footer ---------- */
+footer {
+    text-align: center;
+    font-size: 14px;
+    color: #cccccc;
+    background-color: #191e24;
+    padding: 20px 16px;
+    margin-top: 40px;
+}
+
+footer a {
+    color: #ffffff;
+}
+
+/* ---------- 8. Phones (screens narrower than 650px) ---------- */
+@media (max-width: 650px) {
+    nav a {
+        margin: 0 6px;
+        font-size: 14px;
+    }
+
+    .two {
+        grid-template-columns: 1fr;
+    }
+
+    .tiles, .cards {
+        grid-template-columns: 1fr 1fr;
+    }
+}

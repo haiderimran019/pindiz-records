@@ -1,4 +1,4 @@
-player_id,name,role,country
+PlayerID,PlayerName,Role,Country
 101,Mohammad Rizwan,Wicketkeeper,Pakistan
 102,Naseem Shah,Bowler,Pakistan
 103,Mohammad Amir,Bowler,Pakistan
