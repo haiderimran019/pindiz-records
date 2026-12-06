@@ -43,9 +43,9 @@ pak-cricket/
     └── performances.csv 129 match records ─┘
 
 docs/                    DOCUMENTS FOR SUBMISSION AND VIVA
-├── report.html          the project report (print to PDF)
+├── Group08_PindizPlayerRecords_Report.pdf   the project report
 ├── proposal.html        the revised proposal (+ Pindiz_Revised_Proposal.pdf)
-├── GroupXX_PindizPlayerRecords_Presentation.pptx   the slides, with speaker notes
+├── Group08_PindizPlayerRecords_Presentation.pptx   the slides, with speaker notes
 ├── PRESENTATION_SCRIPT.md   who says what, demo steps, likely questions
 ├── SRS.md               requirements (what the system must do)
 ├── DDS.md               design (how it is built) + the SQL of the 6 queries
@@ -57,21 +57,20 @@ Player photos have the same number as the PlayerID in the database: `107.jpg` is
 ## Documents
 | Document | What it is |
 |---|---|
-| [docs/report.html](docs/report.html) | Project report, laid out as the format guide asks. Print to PDF in Chrome |
+| [docs/Group08_PindizPlayerRecords_Report.pdf](docs/Group08_PindizPlayerRecords_Report.pdf) | Project report, laid out as the format guide asks |
 | [docs/Pindiz_Revised_Proposal.pdf](docs/Pindiz_Revised_Proposal.pdf) | Revised proposal: the first one updated to Access, with a table of changes |
-| [docs/GroupXX_PindizPlayerRecords_Presentation.pptx](docs/GroupXX_PindizPlayerRecords_Presentation.pptx) | 6 slides for a 10-minute talk, speaker notes on each slide |
+| [docs/Group08_PindizPlayerRecords_Presentation.pptx](docs/Group08_PindizPlayerRecords_Presentation.pptx) | 6 slides for a 10-minute talk, speaker notes on each slide |
 | [docs/PRESENTATION_SCRIPT.md](docs/PRESENTATION_SCRIPT.md) | Timing, Haider's introduction, demo steps, viva answers |
 | [docs/SRS.md](docs/SRS.md) | Software requirements specification |
 | [docs/DDS.md](docs/DDS.md) | Design document, including the SQL View text of all 6 queries |
 | [docs/ALGORITHM.md](docs/ALGORITHM.md) | Algorithms for every part, in plain words |
 
 ## How to finish the submission
-1. On Windows, build `database/Pindiz.accdb` with [ACCESS_GUIDE.md](database/ACCESS_GUIDE.md) and export `rptPlayerRecords.pdf`.
-2. Take 6 Access screenshots and save them in `docs/images/` with these exact names: `access-relationships.png`, `access-query.png` (qryFifties), `access-form.png`, `access-report.png`, `access-test-before.png`, `access-test-after.png`. The report picks them up by itself.
-3. In `docs/report.html`: replace **Group XX** and the date, then delete the line `.fill { background: #fff3a0; }`.
-4. Open `docs/report.html` in Chrome → Ctrl+P → Save as PDF (A4, untick "Headers and footers") → `GroupXX_PindizPlayerRecords_Report.pdf`.
-5. Open the .pptx in PowerPoint, replace XX in the file name, and export a PDF copy too.
-6. ZIP the whole folder as `BSCS_GroupXX_PindizPlayerRecords.zip`.
+1. On Windows, build `database/Pindiz.accdb` with [ACCESS_GUIDE.md](database/ACCESS_GUIDE.md) and export `rptPlayerRecords.pdf` into `database/`.
+2. Take 6 Access screenshots and name them: `access-relationships.png`, `access-query.png` (qryFifties result), `access-form.png` (frmPerformances), `access-report.png` (rptPlayerRecords preview), `access-test-before.png` (15 wickets accepted, before the rule), `access-test-after.png` (the "Wickets must be 0 to 10." message).
+3. Put them in `docs/images/` and send them to Haider, who keeps the report source and prints the final PDF with the screenshots in Figures 5–10.
+4. Open the .pptx in PowerPoint and export a PDF copy.
+5. ZIP the whole folder as `BSCS_Group08_PindizPlayerRecords.zip`.
 
 ## The website
 - **4 pages** with the same header, menu and footer on each.
@@ -121,19 +120,19 @@ Players (1) ────< (many) Performances (many) >──── (1) Matches
 | At least 8 + 8 + 16 records | 19 + 29 + 129 |
 | 6 saved select queries (2 scenario, AND, OR, sort, related tables) | see list above |
 | 2 data-entry forms, 1 query-based report as PDF | frmPlayers, frmPerformances, rptPlayerRecords |
-| Testing: navigation, valid entry, missing value, invalid number, unmatched foreign key | docs/report.html, section 6 |
+| Testing: navigation, valid entry, missing value, invalid number, unmatched foreign key | docs/Group08_PindizPlayerRecords_Report.pdf, section 6 |
 | Enter, edit and delete one temporary record | ACCESS_GUIDE.md, step 7 |
-| Report, presentation, README, ZIP | docs/report.html → PDF; docs/*.pptx; this file; `BSCS_GroupXX_PindizPlayerRecords.zip` |
+| Report, presentation, README, ZIP | docs/Group08_PindizPlayerRecords_Report.pdf; docs/*.pptx; this file; `BSCS_Group08_PindizPlayerRecords.zip` |
 
 ---
 
 ## Who explains what
 | Member | Part | Must be able to explain |
 |---|---|---|
-| Syed Fahad | HTML pages | header / nav / main / footer, `<table>`, `<ul>`, `<img alt>`, `<form>` and `<label for>`, relative links |
-| Muzammil Amin Khan | CSS, design and dark mode | external vs internal vs inline CSS, `.card`, `grid` rows of cards, `flex` header, `position: absolute` in the hero card, `:hover`, `opacity`, the Google font, the tablet and phone `@media` rules, and how `dark-mode.js` + `body.dark` work |
-| M. Bilal Ali | Access tables and relationships | data types, AutoNumber vs Long Integer, primary and foreign keys, Required, validation rules, referential integrity |
-| Haider Imran (leader) | Access queries, forms, report, testing, documents | each query's criteria, AND vs OR, the join in qryPlayerMatchRecords, the forms, the report, the tests |
+| Syed Fahad | HTML pages + Access forms | header / nav / main / footer, `<table>`, `<ul>`, `<img alt>`, `<form>` and `<label for>`, relative links; how frmPlayers and frmPerformances enter and check records |
+| Muzammil Amin Khan | CSS, dark mode + Access report | rptPlayerRecords: its source query, grouping by player and the Sum totals; external vs internal vs inline CSS, `.card`, `grid` rows of cards, `flex` header, `position: absolute` in the hero card, `:hover`, `opacity`, the Google font, the tablet and phone `@media` rules, and how `dark-mode.js` + `body.dark` work |
+| M. Bilal Ali | Access tables, relationships and data | data types, AutoNumber vs Long Integer, primary and foreign keys, Required, validation rules, referential integrity |
+| Haider Imran (leader) | Planning, queries, testing, documents | the overall structure, each query's criteria, AND vs OR, the join in qryPlayerMatchRecords, the tests and the improvement |
 
 ### Small changes the teacher may ask for (practise these)
 | Ask | Change | File |
@@ -154,10 +153,10 @@ Players (1) ────< (many) Performances (many) >──── (1) Matches
 ## Team
 | Name | Registration no. | Part |
 |---|---|---|
-| Haider Imran (group leader) | 2620660 | Access queries, forms, report, testing, documents |
+| Haider Imran (group leader) | 2620660 | Planning, the 6 queries, testing, report and presentation |
 | M. Bilal Ali | 2620570 | Access tables, keys, relationships, validation, data import |
-| Syed Fahad | 2620590 | HTML pages |
-| Muzammil Amin Khan | 2620565 | CSS, design and dark mode |
+| Syed Fahad | 2620590 | HTML pages, Access forms |
+| Muzammil Amin Khan | 2620565 | CSS, dark mode, Access report |
 
 ## Sources
 - Match records: ESPNcricinfo Statsguru, https://stats.espncricinfo.com (November 2026). Each player's 10 most recent PSL matches from the last 2 years.

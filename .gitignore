@@ -2,3 +2,5 @@
 .DS_Store
 # Vercel settings for this computer
 .vercel
+# Report source: kept locally, the PDF is the submitted copy
+docs/report.html
