@@ -19,7 +19,7 @@ Things to fill in are in (brackets).
 2. Answer useful questions quickly: who scored fifties, who is strongest, how two players compare.
 3. Show the information on a simple, clear website that works on a computer and a phone.
 
-**Features.** Home page with team results, player cards with photos, player totals, a demonstration entry form, and a findings page. In Access: 3 related tables, 6 queries, 2 forms and 1 report.
+**Features.** Home page with team results, player cards with photos, player totals, a demonstration entry form, a findings page, and a dark mode button that works on phones and computers. In Access: 3 related tables, 6 queries, 2 forms and 1 report.
 
 ## 2. Website page plan
 ```
@@ -108,6 +108,7 @@ This transfer is **manual**: the data was entered into Access, and the same numb
 |---|---|
 | 4 group members | see contribution table |
 | HTML and CSS | the 4 pages and their design |
+| A little JavaScript | the dark mode button only (dark-mode.js, about 10 lines) |
 | Visual Studio Code, Google Chrome | writing and testing the pages |
 | Microsoft Access (version) | tables, relationships, queries, forms, report |
 | ESPNcricinfo Statsguru | the match records |
