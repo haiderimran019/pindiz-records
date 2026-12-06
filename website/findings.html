@@ -39,39 +39,39 @@
 
     <main>
         <h2>Findings</h2>
-        <p class="center">What our six saved queries in Microsoft Access found.</p>
+        <p class="label">What our six saved queries in Microsoft Access found.</p>
 
         <!-- 1. Big numbers -->
-        <div class="tiles">
-            <div class="tile"><b>10</b><span>Fifties</span></div>
-            <div class="tile"><b>83</b><span>Highest score</span></div>
-            <div class="tile"><b>16</b><span>Ducks (0 runs)</span></div>
-            <div class="tile"><b>12</b><span>Most wickets</span></div>
+        <div class="row-4">
+            <div class="card"><p class="label">Fifties</p><p class="big">10</p></div>
+            <div class="card"><p class="label">Highest score</p><p class="big">83 <span class="unit">runs</span></p></div>
+            <div class="card"><p class="label">Ducks (out for 0)</p><p class="big">16</p></div>
+            <div class="card"><p class="label">Most wickets</p><p class="big">12</p></div>
         </div>
 
         <!-- 2. Three findings. The middle one uses the internal CSS class "highlight" -->
-        <div class="box">
+        <div class="card">
             <h3><span class="number">1</span>Fifties are rare</h3>
             <p>Only 10 of the 105 innings reached 50 runs.</p>
-            <p class="small">Query: qryFifties (Runs &gt;= 50).</p>
+            <p class="label">Query: qryFifties (Runs &gt;= 50).</p>
         </div>
 
-        <div class="box highlight">
+        <div class="card highlight">
             <h3><span class="number">2</span>Highest score and ducks</h3>
             <p>Yasir Khan made the highest score, 83 runs. There were 16 ducks (out for 0).</p>
-            <p class="small">Query: qryStrongestToWeakest (sorted by Runs, biggest first).</p>
+            <p class="label">Query: qryStrongestToWeakest (sorted by Runs, biggest first).</p>
         </div>
 
-        <div class="box">
+        <div class="card">
             <h3><span class="number">3</span>Top wicket takers</h3>
             <p>Mohammad Amir and Rishad Hossain took the most wickets, 12 each.</p>
-            <p class="small">Report: rptPlayerRecords (total wickets for each player).</p>
+            <p class="label">Report: rptPlayerRecords (total wickets for each player).</p>
         </div>
 
         <!-- 3. Leaders -->
         <h2>Leaders</h2>
-        <div class="two">
-            <div class="box">
+        <div class="row-half">
+            <div class="card">
                 <h3>Most runs</h3>
                 <table>
                     <tr><th>Player</th><th>Runs</th></tr>
@@ -80,7 +80,7 @@
                     <tr><td>Daryl Mitchell</td><td>255</td></tr>
                 </table>
             </div>
-            <div class="box">
+            <div class="card">
                 <h3>Most wickets</h3>
                 <table>
                     <tr><th>Player</th><th>Wickets</th></tr>
@@ -93,7 +93,7 @@
 
         <!-- 4. The six queries -->
         <h2>Our six queries</h2>
-        <div class="box">
+        <div class="card">
             <table>
                 <tr><th>Query</th><th>What it shows</th><th>Rows</th></tr>
                 <tr><td>qryFifties</td><td>Innings of 50 runs or more</td><td>10</td></tr>
@@ -107,7 +107,7 @@
 
         <!-- 5. Data checks done in Access -->
         <h2>Data checks</h2>
-        <div class="box">
+        <div class="card">
             <table>
                 <tr><th>Test</th><th>What we typed</th><th>What Access did</th></tr>
                 <tr><td>Missing required value</td><td>A player with no name</td><td>Refused: PlayerName is Required</td></tr>

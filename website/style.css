@@ -1,246 +1,381 @@
 /* style.css - EXTERNAL CSS, shared by all 4 pages.
    Change something here and every page changes.
 
-   COLOURS (Pindiz team colours):
-     #191e24  navy        header, footer, table headings, player cards
-     #ff4400  orange      main colour: links, buttons, big numbers
-     #b6f83f  lime        small highlights
-     #f5f6f8  light grey  page background
-     #ffffff  white       boxes
-     #222222  dark grey   text
+   COLOURS:
+     #f3f4f8  light grey   page background
+     #ffffff  white        cards
+     #191e24  navy         dark text, hero card, active menu link
+     #ff4400  orange       main colour: badges, results, buttons
+     #8a8f98  grey         small labels and units
 */
 
 /* ---------- 1. Whole page ---------- */
 body {
     margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
     font-size: 16px;
     line-height: 1.5;
-    color: #222222;
-    background-color: #f5f6f8;
+    color: #191e24;
+    background-color: #f3f4f8;
 }
 
-h1, h2, h3 {
+h1, h2, h3, p {
     margin-top: 0;
 }
 
-/* section titles: centred and orange */
 h2 {
-    text-align: center;
-    color: #ff4400;
-    margin: 36px 0 20px 0;
+    font-size: 22px;
+    margin: 32px 0 14px 0;
+}
+
+h3 {
+    font-size: 18px;
+    font-weight: normal;
+    margin-bottom: 14px;
 }
 
 a {
     color: #ff4400;
 }
 
-/* ---------- 2. Header and navigation ---------- */
+/* ---------- 2. Header: logo on the left, menu on the right ---------- */
 header {
-    background-color: #191e24;
-    text-align: center;
-    padding: 18px 16px 12px 16px;
-    border-bottom: 4px solid #ff4400;
+    background-color: #ffffff;
+    padding: 14px 30px;
+    display: flex;                       /* puts the logo and the menu side by side */
+    justify-content: space-between;      /* logo far left, menu far right */
+    align-items: center;
 }
 
 .brand {
-    color: #ffffff;
+    color: #191e24;
     text-decoration: none;
-    font-size: 26px;
+    font-size: 20px;
     font-weight: bold;
 }
 
 .brand img {
-    height: 54px;
+    height: 40px;
     vertical-align: middle;
-    margin-right: 10px;
+    margin-right: 8px;
 }
 
-nav {
-    margin-top: 12px;
-}
-
+/* each menu link looks like a rounded "pill" button */
 nav a {
-    color: #ffffff;
+    color: #191e24;
     text-decoration: none;
-    margin: 0 12px;
-    padding-bottom: 4px;
+    padding: 8px 18px;
+    border-radius: 30px;
+    margin-left: 4px;
 }
 
-/* hover: a lime line appears under the link */
 nav a:hover {
-    border-bottom: 2px solid #b6f83f;
+    background-color: #f3f4f8;
 }
 
-/* the page you are on gets an orange line */
+/* the page you are on: a dark pill */
 nav a.current {
-    border-bottom: 2px solid #ff4400;
-}
-
-/* ---------- 3. Main area, boxes and number tiles ---------- */
-main {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 24px 16px;
-}
-
-.box {
-    background-color: #ffffff;
-    border-radius: 12px;
-    padding: 20px;
-    margin-bottom: 20px;
-    box-shadow: 0 2px 8px #dcdfe4;   /* a soft grey shadow under the box */
-}
-
-/* the big dark welcome box at the top of the Home page */
-.hero {
     background-color: #191e24;
     color: #ffffff;
-    text-align: center;
-    border-radius: 12px;
-    padding: 30px 20px;
-    border-bottom: 6px solid #ff4400;
 }
 
-.hero h1 {
-    font-size: 34px;
-    margin: 10px 0;
+/* ---------- 3. Main area and cards ---------- */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 20px;
 }
 
-.hero p {
-    color: #cccccc;
-    max-width: 600px;
-    margin: 0 auto;              /* auto left and right = centred */
-}
-
-.center {
-    text-align: center;
-}
-
-.small {
-    font-size: 13px;
-    color: #666666;
-}
-
-/* a row of big numbers, e.g. Played 10, Won 1 ... (4 in a row) */
-.tiles {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
-    gap: 14px;
-    margin-bottom: 20px;
-}
-
-.tile {
+/* a white card with big rounded corners */
+.card {
     background-color: #ffffff;
-    border-top: 5px solid #ff4400;   /* orange strip on top of each tile */
-    border-radius: 12px;
-    padding: 16px;
-    text-align: center;
-    box-shadow: 0 2px 8px #dcdfe4;
+    border-radius: 24px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 14px #e4e6ec;      /* soft grey shadow under the card */
 }
 
-.tile b {
-    display: block;
-    font-size: 32px;
-    color: #ff4400;
-}
-
-.tile span {
-    font-size: 14px;
-    color: #666666;
-}
-
-/* two boxes side by side */
-.two {
+/* rows of cards (grid = columns) */
+.row-2 {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 2fr 1fr;      /* first card twice as wide as the second */
     gap: 20px;
 }
 
-/* ---------- 4. Player cards ---------- */
-/* 4 cards in each row */
-.cards {
+.row-half {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
-    gap: 16px;
+    grid-template-columns: 1fr 1fr;      /* 2 equal cards */
+    gap: 20px;
 }
 
-.card {
+.row-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;  /* 3 equal cards */
+    gap: 20px;
+}
+
+.row-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;   /* 4 equal cards */
+    gap: 20px;
+}
+
+/* inside a row, the gap already spaces the cards */
+.row-2 .card, .row-half .card, .row-3 .card, .row-4 .card {
+    margin-bottom: 0;
+}
+
+.row-2, .row-half, .row-3, .row-4 {
+    margin-bottom: 20px;
+}
+
+/* ---------- 4. The pieces inside cards ---------- */
+/* a big number with a small grey unit after it, e.g. 271 runs */
+.big {
+    font-size: 44px;
+    margin: 0;
+    line-height: 1.1;
+}
+
+.unit {
+    font-size: 16px;
+    color: #8a8f98;
+}
+
+/* small grey text */
+.label {
+    font-size: 13px;
+    color: #8a8f98;
+    margin: 0;
+}
+
+/* an orange rounded badge, e.g. "10%" */
+.badge {
+    background-color: #ff4400;
+    color: #ffffff;
+    font-size: 13px;
+    padding: 3px 12px;
+    border-radius: 20px;
+    float: right;                        /* sits on the right of the card title */
+}
+
+/* a light grey rounded label, e.g. a player's role */
+.pill {
+    display: inline-block;
+    background-color: #f3f4f8;
+    color: #191e24;
+    font-size: 13px;
+    padding: 3px 12px;
+    border-radius: 20px;
+}
+
+/* a small round icon in front of a card title */
+.icon {
+    display: inline-block;
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+    text-align: center;
+    border-radius: 50%;
+    background-color: #f3f4f8;
+    margin-right: 8px;
+}
+
+/* ---------- 5. The hero card (big dark card on the Home page) ---------- */
+.hero {
     background-color: #191e24;
     color: #ffffff;
-    border-radius: 10px;
-    overflow: hidden;            /* keeps the photo inside the rounded corners */
+    border-radius: 24px;
+    padding: 30px;
+    position: relative;                  /* so the logo and button can be placed inside it */
+    overflow: hidden;
+    min-height: 300px;
+}
+
+.hero h1 {
+    font-size: 46px;
+    font-weight: normal;
+    line-height: 1.1;
+    margin: 70px 0 14px 0;
+    position: relative;                  /* keeps the text above the big logo */
+}
+
+.hero p {
+    color: #b9bec7;
+    max-width: 420px;
+    position: relative;
+}
+
+/* the big logo, faded, in the bottom right corner of the hero card */
+.hero .logo {
+    position: absolute;
+    right: -30px;
+    bottom: -40px;
+    width: 280px;
+    opacity: 0.25;                       /* 0 = invisible, 1 = fully visible */
+}
+
+/* the see-through pill at the top left */
+.hero .pill {
+    background-color: #3a414b;
+    color: #ffffff;
+}
+
+/* the round white arrow button in the bottom right corner */
+.round-button {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    width: 64px;
+    height: 64px;
+    line-height: 64px;
     text-align: center;
-    padding-bottom: 12px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: #191e24;
+    font-size: 26px;
+    text-decoration: none;
 }
 
-.card:hover {
-    outline: 3px solid #ff4400;  /* orange frame when the mouse is over a card */
+.round-button:hover {
+    background-color: #ff4400;
+    color: #ffffff;
 }
 
-.card img {
+/* ---------- 6. Star player and results ---------- */
+/* a round player photo next to a big number */
+.star img {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    float: right;                        /* photo on the right of the card */
+    border: 3px solid #ff4400;
+}
+
+/* the 10 PSL 2026 results as small circles: W = win, L = loss */
+.result {
+    display: inline-block;
+    width: 34px;
+    height: 34px;
+    line-height: 34px;
+    text-align: center;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 0 4px 6px 0;
+    background-color: #f3f4f8;
+    color: #8a8f98;
+}
+
+.result.win {
+    background-color: #ff4400;
+    color: #ffffff;
+}
+
+/* one line per role in the "Squad by role" card */
+.role-line {
+    display: flex;
+    justify-content: space-between;      /* role name on the left, number on the right */
+    padding: 9px 0;
+    border-bottom: 1px solid #eef0f4;
+}
+
+/* a thin progress line, e.g. win rate 10% */
+.progress {
+    background-color: #f3f4f8;
+    height: 8px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.progress div {
+    background-color: #ff4400;
+    height: 8px;
+    border-radius: 8px;
+}
+
+/* ---------- 7. Player cards ---------- */
+.players {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 20px;
+}
+
+.player {
+    background-color: #ffffff;
+    border-radius: 24px;
+    padding: 12px 12px 18px 12px;
+    text-align: center;
+    box-shadow: 0 4px 14px #e4e6ec;
+}
+
+.player:hover {
+    outline: 3px solid #ff4400;
+}
+
+.player img {
     width: 100%;
     display: block;
+    border-radius: 18px;
+    margin-bottom: 12px;
 }
 
-.card h3 {
-    font-size: 15px;
-    margin: 10px 8px 2px 8px;
-}
-
-.card p {
-    margin: 0;
-    font-size: 13px;
-    color: #b6f83f;
-}
-
-/* ---------- 5. Lists and tables ---------- */
-ul li {
+.player h3 {
+    font-size: 16px;
+    font-weight: bold;
     margin-bottom: 6px;
+}
+
+/* ---------- 8. Lists and tables ---------- */
+ul {
+    padding-left: 20px;
+}
+
+ul li {
+    margin-bottom: 8px;
 }
 
 table {
     width: 100%;
-    border-collapse: collapse;   /* no gaps between the cells */
-    font-size: 14px;
+    border-collapse: collapse;           /* no gaps between the cells */
+    font-size: 15px;
 }
 
 th, td {
-    border-bottom: 1px solid #e1e3e7;
-    padding: 8px 10px;
+    padding: 12px 10px;
     text-align: left;
+    border-bottom: 1px solid #eef0f4;
 }
 
+/* table headings: small grey capitals */
 th {
-    background-color: #191e24;
-    color: #ffffff;
+    font-size: 12px;
+    color: #8a8f98;
+    text-transform: uppercase;
+    font-weight: normal;
 }
 
-/* every second row is light grey, so long tables are easier to read */
-tr:nth-child(even) td {
-    background-color: #f5f6f8;
-}
-
-/* the row under the mouse turns light orange */
+/* the row under the mouse turns light grey */
 tr:hover td {
-    background-color: #ffe9e0;
+    background-color: #f8f9fb;
 }
 
-/* ---------- 6. Forms and buttons ---------- */
+/* ---------- 9. Forms and buttons ---------- */
 label {
     display: block;
-    margin-top: 12px;
-    font-weight: bold;
+    margin-top: 14px;
     font-size: 14px;
+    color: #8a8f98;
 }
 
 input, select {
-    box-sizing: border-box;      /* padding stays inside the width */
+    box-sizing: border-box;              /* padding stays inside the width */
     width: 100%;
-    padding: 9px;
+    padding: 12px 14px;
     font-size: 15px;
-    border: 1px solid #bbbbbb;
-    border-radius: 6px;
+    border: 1px solid #e4e6ec;
+    border-radius: 14px;
+    background-color: #f8f9fb;
 }
 
 /* the box you are typing in gets an orange border */
@@ -250,46 +385,54 @@ input:focus, select:focus {
 }
 
 button {
-    margin-top: 16px;
-    padding: 10px 24px;
+    margin-top: 20px;
+    padding: 12px 28px;
     font-size: 15px;
     color: #ffffff;
-    background-color: #ff4400;
+    background-color: #191e24;
     border: none;
-    border-radius: 6px;
+    border-radius: 30px;
     cursor: pointer;
 }
 
 button:hover {
-    background-color: #191e24;
+    background-color: #ff4400;
 }
 
-/* ---------- 7. Footer ---------- */
+/* ---------- 10. Footer ---------- */
 footer {
     text-align: center;
     font-size: 14px;
-    color: #cccccc;
-    background-color: #191e24;
-    padding: 20px 16px;
-    margin-top: 40px;
+    color: #8a8f98;
+    padding: 30px 16px;
 }
 
-footer a {
-    color: #ffffff;
-}
+/* ---------- 11. Phones (screens narrower than 750px) ---------- */
+@media (max-width: 750px) {
+    header {
+        display: block;                  /* logo above the menu */
+        text-align: center;
+        padding: 14px;
+    }
 
-/* ---------- 8. Phones (screens narrower than 650px) ---------- */
-@media (max-width: 650px) {
+    nav {
+        margin-top: 10px;
+    }
+
     nav a {
-        margin: 0 6px;
+        padding: 6px 10px;
         font-size: 14px;
     }
 
-    .two {
-        grid-template-columns: 1fr;
+    .row-2, .row-half, .row-3 {
+        grid-template-columns: 1fr;      /* one card per row */
     }
 
-    .tiles, .cards {
-        grid-template-columns: 1fr 1fr;
+    .row-4, .players {
+        grid-template-columns: 1fr 1fr;  /* two per row */
+    }
+
+    .hero h1 {
+        font-size: 32px;
     }
 }

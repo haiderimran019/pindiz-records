@@ -66,7 +66,7 @@ Players (1) ────< (many) Performances (many) >──── (1) Matches
 | "Demonstration only - data is not saved" | Entry Form, red box at the top |
 | External CSS | `style.css`, linked by all 4 pages |
 | Internal CSS | `<style>` in findings.html (`.number`, `.highlight`) |
-| Inline CSS | `style="..."` on the red box in entry.html |
+| Inline CSS | `style="..."` on the red box in entry.html, and the win-rate line on Home (`style="width: 10%"`) |
 | Relative links that work when the folder moves | all links are like `players.html`, `images/101.jpg` |
 | 3 related tables, 2 one-to-many relationships | Access: Players, Matches, Performances |
 | AutoNumber primary keys, Long Integer foreign keys | Access table design |
@@ -85,7 +85,7 @@ Players (1) ────< (many) Performances (many) >──── (1) Matches
 | Member | Part | Must be able to explain |
 |---|---|---|
 | (Member 1) | HTML pages | header / nav / main / footer, `<table>`, `<ul>`, `<img alt>`, `<form>` and `<label for>`, relative links |
-| (Member 2) | CSS and design | external vs internal vs inline CSS, colours, `.box`, `grid` for tiles and cards, `:hover`, the phone `@media` rule |
+| (Member 2) | CSS and design | external vs internal vs inline CSS, `.card` (rounded corners + shadow), `grid` rows of cards, `flex` header, `:hover`, `opacity`, the phone `@media` rule |
 | (Member 3) | Access tables and relationships | data types, AutoNumber vs Long Integer, primary and foreign keys, Required, validation rules, referential integrity |
 | (Member 4) | Access queries, forms, report, testing | each query's criteria, AND vs OR, the join in qryPlayerMatchRecords, the forms, the report, the tests |
 
@@ -93,7 +93,8 @@ Players (1) ────< (many) Performances (many) >──── (1) Matches
 | Ask | Change | File |
 |---|---|---|
 | Change the main colour | replace `#ff4400` | website/style.css |
-| 3 tiles in a row instead of 4 | `grid-template-columns: 1fr 1fr 1fr;` in `.tiles` | website/style.css |
+| 3 cards in a row instead of 4 | `grid-template-columns: 1fr 1fr 1fr;` in `.row-4` | website/style.css |
+| Rounder or squarer cards | `border-radius: 24px` in `.card` | website/style.css |
 | Rename a menu link | the text inside `<nav>` | all 4 HTML pages |
 | Add a row to a table | copy a `<tr>...</tr>` line | any HTML page |
 | Target 30 runs instead of 50 | Criteria `>=50` → `>=30` | Access: qryFifties |

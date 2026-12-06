@@ -26,15 +26,15 @@
         <p style="color: #cc0000; font-weight: bold; border: 2px solid #cc0000; border-radius: 8px; padding: 10px; text-align: center;">
             Demonstration only - data is not saved
         </p>
-        <p class="center small">
+        <p class="label">
             These forms show which details we record. The real records are typed into our
             Microsoft Access forms (frmPlayers and frmPerformances) by hand.
         </p>
 
-        <div class="two">
+        <div class="row-half">
             <!-- FORM 1: the same fields as the Performances table in Access -->
-            <div class="box">
-                <h3>Add a match record</h3>
+            <div class="card">
+                <h3><span class="icon">&#127951;</span>Add a match record</h3>
                 <form action="#">
                     <label for="player">Player</label>
                     <select id="player" name="player">
@@ -73,8 +73,8 @@
             </div>
 
             <!-- FORM 2: the same fields as the Players table in Access -->
-            <div class="box">
-                <h3>Add a new player</h3>
+            <div class="card">
+                <h3><span class="icon">&#128100;</span>Add a new player</h3>
                 <form action="#">
                     <label for="name">Full name</label>
                     <input type="text" id="name" name="name" required>
