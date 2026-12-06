@@ -60,7 +60,7 @@ Player photos have the same number as the PlayerID in the database: `107.jpg` is
 |---|---|
 | [docs/Group08_PindizPlayerRecords_Report.pdf](docs/Group08_PindizPlayerRecords_Report.pdf) | Project report, laid out as the format guide asks |
 | [docs/Pindiz_Revised_Proposal.pdf](docs/Pindiz_Revised_Proposal.pdf) | Revised proposal: the first one updated to Access, with a table of changes |
-| [docs/Group08_PindizPlayerRecords_Presentation.pptx](docs/Group08_PindizPlayerRecords_Presentation.pptx) | 6 slides for a 10-minute talk, speaker notes on each slide |
+| [docs/Group08_PindizPlayerRecords_Presentation.pptx](docs/Group08_PindizPlayerRecords_Presentation.pptx) | 8 slides (the 6 the format asks for, plus a live-demo slide and credits) with fade animations, speaker notes on each slide |
 | [docs/Group08_PindizPlayerRecords_Presentation.pdf](docs/Group08_PindizPlayerRecords_Presentation.pdf) | PDF copy of the slides |
 | [docs/HAIDER_SCRIPT.md](docs/HAIDER_SCRIPT.md) | Haider's full script: introduction, project overview, testing, demo part, conclusion, leader viva answers |
 | [docs/PRESENTATION_SCRIPT.md](docs/PRESENTATION_SCRIPT.md) | Timing for the whole group, demo steps, viva answers |

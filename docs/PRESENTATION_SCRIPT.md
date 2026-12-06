@@ -9,9 +9,9 @@
 | 2:30 – 3:30 | 3 · Website overview | Fahad, then Muzammil |
 | 3:30 – 4:30 | 4 · Database design | Bilal |
 | 4:30 – 5:30 | 5 · Testing and improvement | Haider |
-| 5:30 – 8:30 | **Live demonstration** | all four (below) |
-| 8:30 – 9:30 | 6 · Conclusion and teamwork | each member says one line |
-| 9:30 – 10:00 | Questions | |
+| 5:30 – 8:30 | 6 · **Live demo** (slide stays up while you demo) | all four (below) |
+| 8:30 – 9:30 | 7 · Conclusion and teamwork | each member says one line |
+| 9:30 – 10:00 | 8 · Thank you and credits, questions | Haider |
 
 ## Haider: introduction and overview (slide 1)
 > Assalam-o-Alaikum. We are Group 8. I am Haider Imran, the group leader. With me are M. Bilal Ali, Syed Fahad and Muzammil Amin Khan.
@@ -51,7 +51,7 @@
 
 **Backup:** if Access will not open, show the screenshots in the report (Figures 5–10).
 
-## Slide 6: one line each
+## Slide 7: one line each
 - **Haider:** "I led the planning, made the six queries, did the testing and the wickets improvement, and wrote the documents."
 - **Bilal:** "I built the tables, keys, relationships and validation, and imported the data."
 - **Fahad:** "I wrote the four HTML pages and made the two Access forms."

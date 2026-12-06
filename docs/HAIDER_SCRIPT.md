@@ -2,7 +2,7 @@
 Everything Haider says in the 10-minute presentation, in order. Speak it in your own words; don't read it word for word.
 The full group plan is in [PRESENTATION_SCRIPT.md](PRESENTATION_SCRIPT.md).
 
-**Your time:** slide 1 (1 min) · slide 2 (1 min) · slide 5 (1 min) · your demo part (50 s) · slide 6 (1 min).
+**Your time:** slide 1 (1 min) · slide 2 (1 min) · slide 5 (1 min) · your demo part on slide 6 (50 s) · slide 7 (1 min) · slide 8 (thank you).
 
 ---
 
@@ -45,7 +45,7 @@ The full group plan is in [PRESENTATION_SCRIPT.md](PRESENTATION_SCRIPT.md).
 >
 > Now we will show it working live.
 
-## Live demonstration: your part (50 seconds)
+## Slide 6: Live demo, your part (50 seconds)
 *(After Fahad adds the temporary record PlayerID 101, MatchID 229, Runs 30 in frmPerformances.)*
 1. Open **qryTwoPlayers**. Say: *"This query uses OR: player 101 or player 105. It had 20 rows; now it shows 21, including our new record."*
 2. Change Runs from 30 to **35**, then **Home → Refresh All**. Say: *"After the edit, the query shows 35."*
@@ -53,8 +53,8 @@ The full group plan is in [PRESENTATION_SCRIPT.md](PRESENTATION_SCRIPT.md).
 
 *(Muzammil then opens the report.)*
 
-## Slide 6: Conclusion and teamwork (1 minute)
-> **To conclude:** every Pindiz player's recent records are now in one place. Access checks the data, and the queries and report answer real questions, such as who scored fifties and how two players compare.
+## Slide 7: Conclusion and teamwork (1 minute)
+> **To conclude:** every Pindiz player's recent records are now in one place. Access checks the data, and the queries answer real questions: for example, Kamran Ghulam is our top run scorer with 271 runs, and Mohammad Amir took 12 wickets.
 >
 > **One limitation:** ten matches per player is a small sample. It shows recent form, not long-term ability. **A future improvement** is to add the opponent and venue of each match.
 >
@@ -62,7 +62,8 @@ The full group plan is in [PRESENTATION_SCRIPT.md](PRESENTATION_SCRIPT.md).
 
 *(Bilal, Fahad and Muzammil each say their one line.)*
 
-> **Thank you, ma'am. We are happy to take your questions.**
+## Slide 8: Thank you and credits
+> **Thank you, ma'am.** Our match records come from ESPNcricinfo, and the squad, logo and player photos from the official Pindiz website. **We are happy to take your questions.**
 
 ---
 
