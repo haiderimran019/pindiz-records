@@ -23,6 +23,16 @@ h1, h2, h3, p {
     margin-top: 0;
 }
 
+/* the display font for titles, big numbers and the logo name */
+h1, h2, h3, .big, .brand {
+    font-family: "Bricolage Grotesque", Arial, sans-serif;
+}
+
+h1, h2, .big {
+    font-weight: 800;                    /* extra bold, like a poster */
+    letter-spacing: -1px;                /* letters slightly closer together */
+}
+
 h2 {
     font-size: 22px;
     margin: 32px 0 14px 0;
@@ -194,7 +204,6 @@ main {
 
 .hero h1 {
     font-size: 46px;
-    font-weight: normal;
     line-height: 1.1;
     margin: 70px 0 14px 0;
     position: relative;                  /* keeps the text above the big logo */
@@ -347,6 +356,11 @@ th, td {
     border-bottom: 1px solid #eef0f4;
 }
 
+/* a wide table can scroll sideways inside its card (useful on phones) */
+.table-box {
+    overflow-x: auto;
+}
+
 /* table headings: small grey capitals */
 th {
     font-size: 12px;
@@ -434,5 +448,14 @@ footer {
 
     .hero h1 {
         font-size: 32px;
+        margin-top: 40px;
+    }
+
+    .hero {
+        padding-bottom: 100px;           /* room for the round button under the text */
+    }
+
+    table {
+        font-size: 13px;
     }
 }
