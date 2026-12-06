@@ -28,6 +28,9 @@
     </style>
 </head>
 <body>
+    <!-- JAVASCRIPT: switches dark mode on straight away if it was chosen before -->
+    <script src="dark-mode.js"></script>
+
     <!-- HEADER: the same on every page -->
     <header>
         <a class="brand" href="index.html"><img src="images/logo.png" alt="Pindiz team logo">Pindiz Records</a>
@@ -37,6 +40,8 @@
             <a href="entry.html">Entry Form</a>
             <a href="findings.html" class="current">Findings</a>
         </nav>
+        <!-- the moon / sun button: switchMode() is in dark-mode.js -->
+        <button class="mode-button" onclick="switchMode()" title="Dark or light mode" aria-label="Dark or light mode"></button>
     </header>
 
     <main>

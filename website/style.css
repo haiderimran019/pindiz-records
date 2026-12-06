@@ -11,6 +11,8 @@
      #111111  black        text, hero card, active menu link
      #ff4400  orange       team colour: badges, results, highlights
      #9a9a9a  grey         small labels and units
+
+   DARK MODE (section 13): #0b0b0b page, #1a1a1a cards, #f2f2f2 text
 */
 
 /* ---------- 1. Whole page ---------- */
@@ -70,6 +72,10 @@ header {
     margin-right: 8px;
 }
 
+nav {
+    margin-left: auto;                   /* menu moves right, next to the moon button */
+}
+
 /* each menu link looks like a rounded "pill" button */
 nav a {
     color: #111111;
@@ -88,6 +94,21 @@ nav a:hover {
 nav a.current {
     background-color: #111111;
     color: #ffffff;
+}
+
+/* the round moon / sun button at the end of the header */
+.mode-button {
+    width: 40px;
+    height: 40px;
+    margin: 0 0 0 10px;
+    padding: 0;
+    border-radius: 50%;
+    background-color: #e9e9e9;
+    font-size: 18px;
+}
+
+.mode-button::before {
+    content: "\1F319";                  /* moon emoji */
 }
 
 /* ---------- 3. Main area and cards ---------- */
@@ -157,16 +178,6 @@ main {
     font-size: 13px;
     color: #9a9a9a;
     margin: 0;
-}
-
-/* an orange rounded badge, e.g. "10%" */
-.badge {
-    background-color: #ff4400;
-    color: #ffffff;
-    font-size: 13px;
-    padding: 3px 12px;
-    border-radius: 20px;
-    float: right;                        /* sits on the right of the card title */
 }
 
 /* a light grey rounded label, e.g. a player's role */
@@ -447,6 +458,14 @@ footer {
         display: block;                  /* logo above the menu */
         text-align: center;
         padding: 14px;
+        position: relative;              /* so the moon button can sit in its corner */
+    }
+
+    .mode-button {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        margin: 0;
     }
 
     nav {
@@ -495,4 +514,66 @@ footer {
     table {
         font-size: 13px;
     }
+}
+
+/* ---------- 13. Dark mode ----------
+   These rules only work when <body> has class="dark".
+   dark-mode.js adds or removes that class when the moon button is clicked. */
+body.dark {
+    background-color: #0b0b0b;
+    color: #f2f2f2;
+}
+
+body.dark header, body.dark .card, body.dark .player {
+    background-color: #1a1a1a;
+}
+
+body.dark .brand, body.dark nav a {
+    color: #f2f2f2;
+}
+
+body.dark nav a:hover {
+    background-color: #2a2a2a;
+}
+
+body.dark nav a.current {
+    background-color: #ff4400;           /* a black pill would disappear, so orange */
+}
+
+/* small grey things become dark grey */
+body.dark .pill, body.dark .icon, body.dark .result, body.dark .progress,
+body.dark input, body.dark select, body.dark .mode-button {
+    background-color: #2a2a2a;
+    color: #f2f2f2;
+    border-color: #333333;
+}
+
+body.dark .result.win {
+    background-color: #ff4400;           /* the win stays orange */
+}
+
+body.dark .mode-button::before {
+    content: "\2600\FE0F";              /* sun emoji */
+}
+
+body.dark .hero {
+    border: 1px solid #2a2a2a;           /* so the black hero card does not melt into the page */
+}
+
+body.dark th, body.dark td, body.dark .role-line {
+    border-color: #2a2a2a;
+}
+
+body.dark tr:hover td {
+    background-color: #222222;
+}
+
+body.dark form button {
+    background-color: #f2f2f2;
+    color: #111111;
+}
+
+body.dark .mode-button:hover, body.dark form button:hover {
+    background-color: #ff4400;
+    color: #ffffff;
 }
