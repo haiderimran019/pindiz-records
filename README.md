@@ -42,28 +42,16 @@ pak-cricket/
     ├── matches.csv      29 matches         ├─ the data, ready to import into Access
     └── performances.csv 129 match records ─┘
 
-docs/                    DOCUMENTS FOR SUBMISSION AND VIVA
-├── Group08_PindizPlayerRecords_Report.pdf   the project report
-├── proposal.html        the revised proposal (+ Pindiz_Revised_Proposal.pdf)
-├── Group08_PindizPlayerRecords_Presentation.pptx   the slides, with speaker notes (+ .pdf copy)
-├── HAIDER_SCRIPT.md     the group leader's full speaking script
-├── PRESENTATION_SCRIPT.md   who says what, demo steps, likely questions
+docs/                    DESIGN DOCUMENTS
 ├── SRS.md               requirements (what the system must do)
 ├── DDS.md               design (how it is built) + the SQL of the 6 queries
-├── ALGORITHM.md         step-by-step logic of every part
-└── images/              website screenshots used in the report
+└── ALGORITHM.md         step-by-step logic of every part
 ```
 Player photos have the same number as the PlayerID in the database: `107.jpg` is player 107, Kamran Ghulam.
 
 ## Documents
 | Document | What it is |
 |---|---|
-| [docs/Group08_PindizPlayerRecords_Report.pdf](docs/Group08_PindizPlayerRecords_Report.pdf) | Project report, laid out as the format guide asks |
-| [docs/Pindiz_Revised_Proposal.pdf](docs/Pindiz_Revised_Proposal.pdf) | Revised proposal: the first one updated to Access, with a table of changes |
-| [docs/Group08_PindizPlayerRecords_Presentation.pptx](docs/Group08_PindizPlayerRecords_Presentation.pptx) | 8 slides (the 6 the format asks for, plus a live-demo slide and credits) with fade animations, speaker notes on each slide |
-| [docs/Group08_PindizPlayerRecords_Presentation.pdf](docs/Group08_PindizPlayerRecords_Presentation.pdf) | PDF copy of the slides |
-| [docs/HAIDER_SCRIPT.md](docs/HAIDER_SCRIPT.md) | Haider's full script: introduction, project overview, testing, demo part, conclusion, leader viva answers |
-| [docs/PRESENTATION_SCRIPT.md](docs/PRESENTATION_SCRIPT.md) | Timing for the whole group, demo steps, viva answers |
 | [docs/SRS.md](docs/SRS.md) | Software requirements specification |
 | [docs/DDS.md](docs/DDS.md) | Design document, including the SQL View text of all 6 queries |
 | [docs/ALGORITHM.md](docs/ALGORITHM.md) | Algorithms for every part, in plain words |
@@ -71,7 +59,7 @@ Player photos have the same number as the PlayerID in the database: `107.jpg` is
 ## How to finish the submission
 1. On Windows, build `database/Pindiz.accdb` with [ACCESS_GUIDE.md](database/ACCESS_GUIDE.md) and export `rptPlayerRecords.pdf` into `database/`.
 2. Take 6 Access screenshots and name them: `access-relationships.png`, `access-query.png` (qryFifties result), `access-form.png` (frmPerformances), `access-report.png` (rptPlayerRecords preview), `access-test-before.png` (15 wickets accepted, before the rule), `access-test-after.png` (the "Wickets must be 0 to 10." message).
-3. Put them in `docs/images/` and send them to Haider, who keeps the report source and prints the final PDF with the screenshots in Figures 5–10.
+3. Send them to Haider, who keeps the report source and prints the final PDF with the screenshots in Figures 5–10.
 4. ZIP the whole folder as `BSCS_Group08_PindizPlayerRecords.zip`.
 
 ## The website
@@ -122,9 +110,9 @@ Players (1) ────< (many) Performances (many) >──── (1) Matches
 | At least 8 + 8 + 16 records | 19 + 29 + 129 |
 | 6 saved select queries (2 scenario, AND, OR, sort, related tables) | see list above |
 | 2 data-entry forms, 1 query-based report as PDF | frmPlayers, frmPerformances, rptPlayerRecords |
-| Testing: navigation, valid entry, missing value, invalid number, unmatched foreign key | docs/Group08_PindizPlayerRecords_Report.pdf, section 6 |
+| Testing: navigation, valid entry, missing value, invalid number, unmatched foreign key | Project report, section 6 (submitted separately) |
 | Enter, edit and delete one temporary record | ACCESS_GUIDE.md, step 7 |
-| Report, presentation, README, ZIP | docs/Group08_PindizPlayerRecords_Report.pdf; docs/*.pptx; this file; `BSCS_Group08_PindizPlayerRecords.zip` |
+| Report, presentation, README, ZIP | Report and slides (submitted separately); this file; `BSCS_Group08_PindizPlayerRecords.zip` |
 
 ---
 
