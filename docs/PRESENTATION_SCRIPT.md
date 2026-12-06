@@ -1,5 +1,5 @@
 # Presentation script (10 minutes)
-**Slides:** [GroupXX_PindizPlayerRecords_Presentation.pptx](GroupXX_PindizPlayerRecords_Presentation.pptx). The speaker notes on every slide repeat this script.
+**Slides:** [Group08_PindizPlayerRecords_Presentation.pptx](Group08_PindizPlayerRecords_Presentation.pptx). The speaker notes on every slide repeat this script.
 
 ## Timing
 | Time | Slide / part | Speaker |
@@ -14,7 +14,7 @@
 | 9:30 – 10:00 | Questions | |
 
 ## Haider: introduction and overview (slide 1)
-> Assalam-o-Alaikum. I am Haider Imran, the group leader. With me are M. Bilal Ali, Syed Fahad and Muzammil Amin Khan.
+> Assalam-o-Alaikum. We are Group 8. I am Haider Imran, the group leader. With me are M. Bilal Ali, Syed Fahad and Muzammil Amin Khan.
 >
 > Our project is **Pindiz Player Records**, topic BSDS 08, Sports Performance Records.
 >
@@ -24,7 +24,7 @@
 >
 > We used real PSL data for 19 Pindiz players, which gives 29 matches and 129 performance records. The website and the database show the same numbers: for example, Kamran Ghulam's 271 runs.
 >
-> Fahad and Muzammil will show the website, Bilal will explain the database, and I will show the queries, the report and our testing.
+> Fahad built the HTML pages and the Access forms, Muzammil did the CSS and the Access report, Bilal designed the tables and relationships, and I planned the project, made the queries and did the testing.
 
 ## Slide 2 (Haider)
 > We had three objectives: design four linked pages, organise the data in Access with keys and validation, and present answers with six queries, two forms and a report.
@@ -42,18 +42,20 @@
 ## Live demonstration (3 minutes)
 | Who | Time | Steps |
 |---|---|---|
-| Fahad | 45 s | Open `website/index.html`. Click Home → Players → Entry Form → Findings. Point at "Demonstration only - data is not saved". |
+| Fahad | 40 s | Open `website/index.html`. Click Home → Players → Entry Form → Findings. Point at "Demonstration only - data is not saved". |
 | Muzammil | 15 s | Click the moon button (dark mode). Make the window narrow to show the phone layout. |
-| Bilal | 60 s | In Access, open **Database Tools → Relationships**. Then open **frmPerformances** and add PlayerID 101, MatchID 229, Runs 30. |
-| Haider | 60 s | Open **qryTwoPlayers**: 21 rows (was 20). Change Runs to 35 → **Home → Refresh All** → shows 35. Delete only that record → refresh → 20 rows. Open **rptPlayerRecords** and say it comes from qryPlayerMatchRecords. |
+| Bilal | 30 s | In Access, open **Database Tools → Relationships**. Point at the two 1-to-many lines and say referential integrity is on. |
+| Fahad | 30 s | Open **frmPerformances** (his form) and add a temporary record: PlayerID 101, MatchID 229, Runs 30. |
+| Haider | 50 s | Open **qryTwoPlayers**: 21 rows (was 20). Change Runs to 35 → **Home → Refresh All** → shows 35. Delete only that record → refresh → 20 rows. |
+| Muzammil | 15 s | Open **rptPlayerRecords** (his report) in Print Preview and say it comes from qryPlayerMatchRecords, grouped by player. |
 
 **Backup:** if Access will not open, show the screenshots in the report (Figures 5–10).
 
 ## Slide 6: one line each
-- **Haider:** "I built the queries, forms and report, did the testing and wrote the documents."
+- **Haider:** "I led the planning, made the six queries, did the testing and the wickets improvement, and wrote the documents."
 - **Bilal:** "I built the tables, keys, relationships and validation, and imported the data."
-- **Fahad:** "I wrote the four HTML pages."
-- **Muzammil:** "I wrote the CSS, the phone layout and dark mode."
+- **Fahad:** "I wrote the four HTML pages and made the two Access forms."
+- **Muzammil:** "I wrote the CSS, the phone layout and dark mode, and made the Access report."
 
 Haider ends with: "Our outcome is that all records are in one place and checked by Access. The limitation is only 10 matches per player. Next we would add opponent and venue. Thank you. Any questions?"
 
@@ -68,6 +70,8 @@ Haider ends with: "Our outcome is that all records are in one place and checked 
 | Did you write SQL? | We built the queries in Query Design, as the brief asks. Access writes the SQL; we can show it in SQL View (DDS.md section 5). (Haider) |
 | Why empty instead of 0 runs? | A bowler who did not bat did not score 0. Empty keeps totals honest. (Haider) |
 | Why does the website not save data? | The brief needs no server. Real entry is done in the Access forms. (Fahad) |
+| What do your forms check? | They use the table rules: PlayerName Required, Runs 0 or more, Wickets 0 to 10, and the PlayerID must exist. (Fahad) |
+| Where does the report get its data? | From qryPlayerMatchRecords. It groups rows by player, sorts by date and sums runs and wickets. (Muzammil) |
 | External vs internal vs inline CSS? | External is a separate file for all pages, internal is a `<style>` in one page, inline is a `style=""` on one element. (Muzammil) |
 | How does the phone layout work? | `@media (max-width: 750px)` changes the grid to one column. (Muzammil) |
 | How does dark mode work? | A small script adds `class="dark"` to `<body>`; CSS rules starting with `body.dark` give dark colours; the choice is saved in localStorage. (Muzammil) |
