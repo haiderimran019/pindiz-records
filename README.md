@@ -85,7 +85,7 @@ Players (1) ────< (many) Performances (many) >──── (1) Matches
 | Member | Part | Must be able to explain |
 |---|---|---|
 | (Member 1) | HTML pages | header / nav / main / footer, `<table>`, `<ul>`, `<img alt>`, `<form>` and `<label for>`, relative links |
-| (Member 2) | CSS and design | external vs internal vs inline CSS, `.card` (rounded corners + shadow), `grid` rows of cards, `flex` header, `position: absolute` in the hero card, `:hover`, `opacity`, the Google font, the phone `@media` rule |
+| (Member 2) | CSS and design | external vs internal vs inline CSS, `.card` (white box with big rounded corners), `grid` rows of cards, `flex` header, `position: absolute` in the hero card, `:hover`, `opacity`, the two Google fonts, the phone `@media` rule |
 | (Member 3) | Access tables and relationships | data types, AutoNumber vs Long Integer, primary and foreign keys, Required, validation rules, referential integrity |
 | (Member 4) | Access queries, forms, report, testing | each query's criteria, AND vs OR, the join in qryPlayerMatchRecords, the forms, the report, the tests |
 
@@ -116,4 +116,4 @@ Players (1) ────< (many) Performances (many) >──── (1) Matches
 - Match records: ESPNcricinfo Statsguru, https://stats.espncricinfo.com (November 2026). Each player's 10 most recent PSL matches from the last 2 years.
 - Team results: ESPNcricinfo, Rawalpindiz results in PSL 2026.
 - Squad, logo and player photos: the official Pindiz website, https://thepindiz.com (November 2026).
-- Font: Bricolage Grotesque, Google Fonts (free to use), https://fonts.google.com/specimen/Bricolage+Grotesque. Without internet the pages use Arial.
+- Fonts: Unbounded and Poppins, Google Fonts (free to use), https://fonts.google.com. Without internet the pages use Arial.
