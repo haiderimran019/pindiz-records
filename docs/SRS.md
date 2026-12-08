@@ -1,7 +1,14 @@
 # Software Requirements Specification (SRS)
 **Project:** Pindiz Player Records (BSDS 08 Sports Performance Records)
 **Course:** CS181L Application of ICT Lab, Fall 2026 · Instructor: Moqadus Batool
-**Group leader:** Haider Imran · **Members:** M. Bilal Ali, Syed Fahad, Muzammil Amin Khan
+**Group 8** · **Live website:** https://pindiz-records.vercel.app
+
+| Member | Reg. no. | Responsibility |
+|---|---|---|
+| Haider Imran (group leader) | 2620660 | HTML pages (with Fahad), documentation, Vercel deployment, Git and GitHub |
+| Syed Fahad | 2620590 | HTML pages (with Haider) |
+| Muzammil Amin Khan | 2620565 | CSS (`style.css`) |
+| M. Bilal Ali | 2620570 | Database: Access tables, queries (SQL), forms, report and the CSV data |
 
 ---
 
@@ -44,8 +51,8 @@ The two parts are **not connected**. Records are entered in Access by hand, and 
 - **Product:** a 4-page website and one Access file, `Pindiz.accdb`.
 - **Data:** 19 players, 29 match dates, 129 performance records. These are real public PSL records from ESPNcricinfo, used with the instructor's permission.
 - **Operating environment:**
-  - Website: any modern browser (Chrome, Edge, Safari, Firefox), on a computer or a phone, without internet.
-  - Database: Microsoft Access 2016 or newer on Windows.
+  - Website: any modern browser (Chrome, Edge, Safari, Firefox), on a computer or a phone, without internet. It is also published online at https://pindiz-records.vercel.app, so anyone with the link can open it.
+  - Database: Microsoft Access 2016 or newer on Windows. Access has no Mac version; on a Mac it runs inside a Windows virtual machine, or on a lab PC.
 - **Constraints (from the CCA brief):**
   - No server-side code, no live connection between the website and the database, and no VBA or macros.
   - The HTML form must state "Demonstration only - data is not saved".
