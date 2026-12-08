@@ -13,8 +13,10 @@ Air University, Aerospace and Aviation Campus Kamra · Instructor: Moqadus Batoo
 
 ## How to open it
 - **Website:** open the `website` folder and double-click `index.html`. No installation needed.
+- **Online:** https://pindiz-records.vercel.app. This is the same website, published by Vercel from this GitHub repo.
 - **Database:** double-click `database/Pindiz.accdb` (Microsoft Access 2016 or newer, Windows).
   To build it from scratch, follow [database/ACCESS_GUIDE.md](database/ACCESS_GUIDE.md).
+  Access has no Mac version. On a Mac, use a university lab PC, a Windows laptop, or Windows in a virtual machine (UTM, VMware Fusion or Parallels).
 
 The website and the database show the **same data**, but they are separate: records are typed into Access by hand.
 The Entry Form on the website says *Demonstration only - data is not saved*.
@@ -53,14 +55,13 @@ Player photos have the same number as the PlayerID in the database: `107.jpg` is
 | Document | What it is |
 |---|---|
 | [docs/SRS.md](docs/SRS.md) | Software requirements specification |
-| [docs/DDS.md](docs/DDS.md) | Design document, including the SQL View text of all 6 queries |
+| [docs/DDS.md](docs/DDS.md) | Design document: design principles, the SQL View text of all 6 queries, and Git/GitHub/Vercel deployment |
 | [docs/ALGORITHM.md](docs/ALGORITHM.md) | Algorithms for every part, in plain words |
 
 ## How to finish the submission
 1. On Windows, build `database/Pindiz.accdb` with [ACCESS_GUIDE.md](database/ACCESS_GUIDE.md) and export `rptPlayerRecords.pdf` into `database/`.
-2. Take 6 Access screenshots and name them: `access-relationships.png`, `access-query.png` (qryFifties result), `access-form.png` (frmPerformances), `access-report.png` (rptPlayerRecords preview), `access-test-before.png` (15 wickets accepted, before the rule), `access-test-after.png` (the "Wickets must be 0 to 10." message).
-3. Send them to Haider, who keeps the report source and prints the final PDF with the screenshots in Figures 5–10.
-4. ZIP the whole folder as `BSCS_Group08_PindizPlayerRecords.zip`.
+2. Run the 5 Access tests in Step 7 of the guide and send the results to Haider, who updates the report and prints the final PDF.
+3. ZIP the whole folder as `BSCS_Group08_PindizPlayerRecords.zip`.
 
 ## The website
 - **4 pages** with the same header, menu and footer on each.
@@ -71,6 +72,8 @@ Player photos have the same number as the PlayerID in the database: `107.jpg` is
   - The choice is saved in the browser (`localStorage`), so it stays when you open another page.
   - Without JavaScript the website still works, just without the button.
 - **Font:** Bricolage Grotesque from Google Fonts. Without internet the pages use Arial.
+- **Clean and easy to use:** white rounded cards on a light grey page, content at most 1100 px wide with 20 px gaps, 16 px text, and the same menu on every page with the current page shown in black.
+- **Published online:** Vercel is linked to this GitHub repo. Every merge into `main` updates https://pindiz-records.vercel.app within a minute. `vercel.json` tells Vercel the site is in the `website` folder.
 
 ## The database
 ```
@@ -119,10 +122,10 @@ Players (1) ────< (many) Performances (many) >──── (1) Matches
 ## Who explains what
 | Member | Part | Must be able to explain |
 |---|---|---|
-| Syed Fahad | HTML pages + Access forms | header / nav / main / footer, `<table>`, `<ul>`, `<img alt>`, `<form>` and `<label for>`, relative links; how frmPlayers and frmPerformances enter and check records |
-| Muzammil Amin Khan | CSS, dark mode + Access report | rptPlayerRecords: its source query, grouping by player and the Sum totals; external vs internal vs inline CSS, `.card`, `grid` rows of cards, `flex` header, `position: absolute` in the hero card, `:hover`, `opacity`, the Google font, the tablet and phone `@media` rules, and how `dark-mode.js` + `body.dark` work |
-| M. Bilal Ali | Access tables, relationships and data | data types, AutoNumber vs Long Integer, primary and foreign keys, Required, validation rules, referential integrity |
-| Haider Imran (leader) | Planning, queries, testing, documents | the overall structure, each query's criteria, AND vs OR, the join in qryPlayerMatchRecords, the tests and the improvement |
+| Haider Imran (leader) | HTML pages (with Fahad), documentation, Vercel, Git and GitHub | the overall structure; header / nav / main / footer, relative links; the SRS, DDS and ALGORITHM documents; how a commit goes from Git to GitHub to the live Vercel site |
+| Syed Fahad | HTML pages (with Haider) | `<table>`, `<ul>`, `<img alt>`, `<form>` and `<label for>`, the "Demonstration only" box, how the 4 pages link to each other |
+| Muzammil Amin Khan | CSS | external vs internal vs inline CSS, `.card`, `grid` rows of cards, `flex` header, `position: absolute` in the hero card, `:hover`, the Google font, the tablet and phone `@media` rules, the `body.dark` colours |
+| M. Bilal Ali | Database (Access, SQL) and CSV data | the CSV files, data types, primary and foreign keys, Required, validation rules, referential integrity, the 6 queries and their SQL, the 2 forms and the report |
 
 ### Small changes the teacher may ask for (practise these)
 | Ask | Change | File |
@@ -143,10 +146,10 @@ Players (1) ────< (many) Performances (many) >──── (1) Matches
 ## Team
 | Name | Registration no. | Part |
 |---|---|---|
-| Haider Imran (group leader) | 2620660 | Planning, the 6 queries, testing, report and presentation |
-| M. Bilal Ali | 2620570 | Access tables, keys, relationships, validation, data import |
-| Syed Fahad | 2620590 | HTML pages, Access forms |
-| Muzammil Amin Khan | 2620565 | CSS, dark mode, Access report |
+| Haider Imran (group leader) | 2620660 | HTML pages (with Fahad), documentation, Vercel deployment, Git and GitHub |
+| Syed Fahad | 2620590 | HTML pages (with Haider) |
+| Muzammil Amin Khan | 2620565 | CSS |
+| M. Bilal Ali | 2620570 | Database: Access tables, queries (SQL), forms, report, CSV data |
 
 ## Sources
 - Match records: ESPNcricinfo Statsguru, https://stats.espncricinfo.com (November 2026). Each player's 10 most recent PSL matches from the last 2 years.

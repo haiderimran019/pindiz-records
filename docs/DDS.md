@@ -80,7 +80,17 @@ Every page links to every other page through the same `<nav>` menu.
 
 **Dark mode:** `dark-mode.js` adds `class="dark"` to `<body>` and saves the choice in `localStorage`. Section 13 of `style.css` gives `body.dark` dark colours.
 
-### 2.4 Folder structure
+### 2.4 Design principles (why it is easy to use)
+| Principle | How the code does it |
+|---|---|
+| Clean | White rounded cards on a light grey page; one team colour (`#ff4400`) only for things that matter |
+| White space | Content is at most 1100 px wide and centred; 20 px gap between cards; 24 px padding inside each card |
+| Readable | 16 px body text with line height 1.6; extra-bold titles and big numbers |
+| Easy navigation | The same 4-link menu at the top of every page; the current page is shown in black |
+| Works everywhere | Cards go from 4 per row on a laptop to 2 on a tablet and 1 on a phone |
+| Simple files | One HTML file per page, one stylesheet, one tiny script, images named by PlayerID |
+
+### 2.5 Folder structure
 ```
 website/
 ├── index.html  players.html  entry.html  findings.html
@@ -203,3 +213,15 @@ ORDER BY Players.PlayerName, Matches.MatchDate;
 1. **A separate Matches table.** If the date were typed into every performance, the same date would repeat up to 11 times, and one typo would split one match into two. With a Matches table, each date is typed once and linked by MatchID.
 2. **Empty, not 0, for "did not bat / did not bowl".** A bowler who did not bat did not score 0. Leaving Runs empty keeps the totals honest, and `Is Not Null` lets queries skip those rows.
 3. **Static website instead of a server.** Our proposal planned Python (Flask) and MySQL. The final brief asks for HTML/CSS and Access with no server, so the website became static and real data entry moved to the Access forms.
+
+---
+
+## 7. Version control and deployment
+| Step | Tool | What happens |
+|---|---|---|
+| 1. Save work | Git | Each change is saved as a commit with a short message |
+| 2. Share | GitHub | Commits are pushed to https://github.com/haiderimran019/pindiz-records. Changes go on a branch and are merged into `main` through a pull request |
+| 3. Publish | Vercel | Vercel is linked to the GitHub repo. Every merge into `main` rebuilds the site automatically at https://pindiz-records.vercel.app |
+
+`vercel.json` has one setting, `"outputDirectory": "website"`, which tells Vercel that the website files are in the `website` folder. There is no build step: Vercel serves the same HTML, CSS and images that open from the folder.
+

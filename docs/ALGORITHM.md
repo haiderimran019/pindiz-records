@@ -131,3 +131,14 @@ START
 4. Delete only that record → refresh                         → 20 rows again
 END
 ```
+
+---
+
+## 12. Publishing a change (Git → GitHub → Vercel)
+1. Edit a file in VS Code and check it in Chrome.
+2. `git add` the file and `git commit -m "short message"`.
+3. `git push` the branch to GitHub and open a pull request.
+4. Merge the pull request into `main`.
+5. Vercel sees the new commit on `main`, copies the `website` folder and publishes it.
+6. After about a minute, https://pindiz-records.vercel.app shows the change.
+
