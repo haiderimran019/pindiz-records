@@ -1,4 +1,5 @@
-// dark-mode.js - the only JavaScript on the website (about 10 lines).
+// dark-mode.js - the dark mode button (about 10 lines). The only other script is
+// the page view counter at the top of each page.
 // The website works without it; it only adds the moon / sun button.
 // localStorage = a tiny memory in the browser, so the choice stays
 // the same when you open another page or come back later.
