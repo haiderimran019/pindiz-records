@@ -65,7 +65,7 @@ Every page links to every other page through the same `<nav>` menu.
 | `#ffffff` | cards |
 | `#111111` | text and the hero card |
 | `#ff4400` | team orange: wins, highlights |
-| `#9a9a9a` | small labels |
+| `#666666` | small labels (`#a3a3a3` in dark mode) |
 
 **Font:** Bricolage Grotesque (Google Fonts), with Arial as the fallback.
 
@@ -222,6 +222,8 @@ ORDER BY Players.PlayerName, Matches.MatchDate;
 | 1. Save work | Git | Each change is saved as a commit with a short message |
 | 2. Share | GitHub | Commits are pushed to https://github.com/haiderimran019/pindiz-records. Changes go on a branch and are merged into `main` through a pull request |
 | 3. Publish | Vercel | Vercel is linked to the GitHub repo. Every merge into `main` rebuilds the site automatically at https://pindiz-records.vercel.app |
+
+**Checking the numbers:** the website numbers are typed by hand, so `tests/check_site.py` loads the CSV files, runs the six queries from section 5 and compares the answers with the four pages. GitHub runs it on every pull request.
 
 `vercel.json` has one setting, `"outputDirectory": "website"`, which tells Vercel that the website files are in the `website` folder. There is no build step: Vercel serves the same HTML, CSS and images that open from the folder.
 
