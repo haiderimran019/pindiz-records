@@ -12,16 +12,11 @@
 <body>
     <!-- JAVASCRIPT: switches dark mode on straight away if it was chosen before -->
     <script src="dark-mode.js"></script>
-    <!-- Vercel Web Analytics: counts page views on the live site only (not when opened from the folder) -->
+    <!-- Vercel Web Analytics: official implementation from https://vercel.com/docs/analytics/quickstart -->
     <script>
-        if (location.hostname.endsWith("vercel.app")) {
-            window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-            var va = document.createElement("script");
-            va.defer = true;
-            va.src = "/_vercel/insights/script.js";
-            document.head.appendChild(va);
-        }
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     </script>
+    <script defer src="/_vercel/insights/script.js"></script>
 
     <!-- HEADER: the same on every page -->
     <header>
